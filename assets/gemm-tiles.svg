@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" role="img" aria-label="GEMM output tile sizes from step3 to step6">
+  <defs>
+    <marker id="gt-arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1.4 1.4 L 6.4 4 L 1.4 6.6" fill="none" stroke="var(--muted, #7a808c)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <!-- Thread-tile grid patterns (scale: 1 output element = 3px) -->
+    <!-- step3: thread tile 2x1 -> 3px wide x 6px tall -->
+    <pattern id="grid-3x6" width="3" height="6" patternUnits="userSpaceOnUse">
+      <path d="M 3 0 L 0 0 0 6" fill="none" stroke="var(--insight-border, #1a4b9c)" stroke-opacity="0.26" stroke-width="0.65"/>
+    </pattern>
+    <!-- step4 & step5: thread tile 2x2 -> 6px wide x 6px tall -->
+    <pattern id="grid-6x6" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M 6 0 L 0 0 0 6" fill="none" stroke="var(--insight-border, #1a4b9c)" stroke-opacity="0.28" stroke-width="0.7"/>
+    </pattern>
+    <!-- step6: thread tile 4x4 -> 12px wide x 12px tall -->
+    <pattern id="grid-12x12" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="var(--insight-border, #1a4b9c)" stroke-opacity="0.28" stroke-width="0.75"/>
+    </pattern>
+
+    <style>
+      .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      .tile-bg  { fill: var(--insight-bg, rgba(26, 75, 156, 0.06)); }
+      .tile-bd  { fill: none; stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.72; stroke-width: 1.3; }
+      .th-hl    { fill: var(--insight-border, #1a4b9c); fill-opacity: 0.82; }
+      .arrow    { fill: none; stroke: var(--muted, #7a808c); stroke-width: 1.2; stroke-linecap: round; }
+
+      .t-head   { font-size: 11.5px; font-weight: 620; fill: var(--fg, #16181d); }
+      .t-sub1   { font-size: 11px; font-weight: 540; fill: var(--fg-secondary, #343841); }
+      .t-perf   { font-size: 10.5px; font-weight: 620; fill: var(--insight-border, #1a4b9c); }
+    </style>
+  </defs>
+
+  <!-- step3 · 16x32 (96 x 48) at x = 68..164, y = 112..160 -->
+  <g transform="translate(68, 112)">
+    <text x="48" y="-12" text-anchor="middle" class="f-mono t-head">step3 · 16×32</text>
+    <rect x="0" y="0" width="96" height="48" class="tile-bg"/>
+    <rect x="0" y="0" width="96" height="48" fill="url(#grid-3x6)"/>
+    <rect x="0" y="0" width="3" height="6" class="th-hl"/>
+    <rect x="0" y="0" width="96" height="48" class="tile-bd"/>
+    <text x="48" y="68" text-anchor="middle" class="f-sans t-sub1">每线程 2×1</text>
+    <text x="48" y="85" text-anchor="middle" class="f-mono t-perf">7.377 TFLOP/s</text>
+  </g>
+
+  <line x1="176" y1="136" x2="198" y2="136" class="arrow" marker-end="url(#gt-arr)"/>
+
+  <!-- step4 · 16x32 (96 x 48) at x = 210..306, y = 112..160 -->
+  <g transform="translate(210, 112)">
+    <text x="48" y="-12" text-anchor="middle" class="f-mono t-head">step4 · 16×32</text>
+    <rect x="0" y="0" width="96" height="48" class="tile-bg"/>
+    <rect x="0" y="0" width="96" height="48" fill="url(#grid-6x6)"/>
+    <rect x="0" y="0" width="6" height="6" class="th-hl"/>
+    <rect x="0" y="0" width="96" height="48" class="tile-bd"/>
+    <text x="48" y="68" text-anchor="middle" class="f-sans t-sub1">每线程 2×2</text>
+    <text x="48" y="85" text-anchor="middle" class="f-mono t-perf">9.152 TFLOP/s</text>
+  </g>
+
+  <line x1="318" y1="136" x2="340" y2="136" class="arrow" marker-end="url(#gt-arr)"/>
+
+  <!-- step5 · 32x32 (96 x 96) at x = 352..448, y = 88..184 -->
+  <g transform="translate(352, 88)">
+    <text x="48" y="-12" text-anchor="middle" class="f-mono t-head">step5 · 32×32</text>
+    <rect x="0" y="0" width="96" height="96" class="tile-bg"/>
+    <rect x="0" y="0" width="96" height="96" fill="url(#grid-6x6)"/>
+    <rect x="0" y="0" width="6" height="6" class="th-hl"/>
+    <rect x="0" y="0" width="96" height="96" class="tile-bd"/>
+    <text x="48" y="116" text-anchor="middle" class="f-sans t-sub1">每线程 2×2</text>
+    <text x="48" y="133" text-anchor="middle" class="f-mono t-perf">10.369 TFLOP/s</text>
+  </g>
+
+  <line x1="460" y1="136" x2="482" y2="136" class="arrow" marker-end="url(#gt-arr)"/>
+
+  <!-- step6 · 64x64 (192 x 192) at x = 494..686, y = 40..232 -->
+  <g transform="translate(494, 40)">
+    <text x="96" y="-12" text-anchor="middle" class="f-mono t-head">step6 · 64×64</text>
+    <rect x="0" y="0" width="192" height="192" class="tile-bg"/>
+    <rect x="0" y="0" width="192" height="192" fill="url(#grid-12x12)"/>
+    <rect x="0" y="0" width="12" height="12" class="th-hl"/>
+    <rect x="0" y="0" width="192" height="192" class="tile-bd"/>
+    <text x="96" y="212" text-anchor="middle" class="f-sans t-sub1">每线程 4×4</text>
+    <text x="96" y="229" text-anchor="middle" class="f-mono t-perf">13.967 TFLOP/s</text>
+  </g>
+</svg>

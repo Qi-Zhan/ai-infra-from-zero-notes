@@ -1,0 +1,3 @@
+[submodule "ai-infra-from-zero-to-hero"]
+	path = ai-infra-from-zero-to-hero
+	url = ../ai-infra-from-zero-to-hero.git

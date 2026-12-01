@@ -1,0 +1,31 @@
+step,tflops,ms,label,annotate,target,note
+0,0.291,407.47,step0 · Naive,,step0,每线程计算 1 个元素，B 访存步长 4096B
+1,3.067,38.60,step1 · 合并访存,,step1,转置 B 为 BT[K,N] 实现 warp 合并访存（10.6×）
+2,4.281,27.65,step2 · Register Tiling,,step2,每线程计算 2×1，复用寄存器中的 B
+3,7.377,16.05,step3 · Shared Memory,,step3,Block 内合作搬运 K16 tile 到 shared memory
+4,9.152,12.93,step4 · 线程分块 2×2,,step4-6,每线程 2×2，A/B 双向复用
+5,10.369,11.42,step5 · Block 32×32,,step4-6,扩大 block tile，更多行共享 BT
+6,13.967,8.476,step6 · Block 64×64 + Padding,,step4-6,每线程 4×4 + shared padding 避免 bank conflict
+7,39.539,2.994,step7 · Tensor Core,7 Tensor Core,step7,WMMA 16×16×16 突破 FP32 FMA 上限（2.83×）
+8,55.213,2.144,step8 · 16B 向量搬运,,step8-9,uint4 每线程 16B 向量搬运，指令数降为 1/8
+9,59.340,1.995,step9 · 单缓冲 cp.async,,step8-9,global → shared 异步直拷，省去中转寄存器
+10,68.519,1.728,step10 · 双缓冲流水线,10 双缓冲,step10-11,用当前 WMMA 掩盖下一块输入搬运（.ca）
+11,82.223,1.440,step11 · 三缓冲 + .cg,,step10-11,三槽预取 + .cg 绕过 L1 数据缓存
+12,100.877,1.174,step12 · Stage K32,,step12,K16 → K32，减少 cache line 分散与同步次数
+13,104.715,1.130,step13 · Union 复用 Shared,,step13-16,输入 buffer 与输出写回共用 shared，省 16 KiB
+14,92.796,1.276,step14 · CTA 128×128,,step13-16,扩大 CTA 到 128×128 但 warp tile 未跟进（掉速）
+15,112.632,1.051,step15 · Warp 32×32,,step13-16,warp tile 扩至 32×32，fragment 加载降 1/3
+16,135.179,0.876,step16 · 双 CTA 驻留,16 双 CTA,step13-16,__launch_bounds__ 压至 64 寄存器，双 CTA 驻留
+17,133.679,0.886,step17 · 预取 Fragment,,step17-18,shared → 寄存器提前加载（无收益）
+18,160.163,0.739,step18 · Warp 64×32 四缓冲,,step17-18,warp 64×32 复用 B + 四槽异步流水线
+19,162.276,0.729,step19 · 去掉转置,19 去掉转置,step19,WMMA col_major 直接读取原始 B
+20,157.759,0.750,step20 · 去边界判断,,step20,WMMA 下去掉完整 tile 边界分支（反而变慢）
+21,147.569,0.802,step21 · 手写 PTX + Swizzle,21 手写 PTX,step21,ldmatrix.x4 + XOR swizzle + mma.sync
+22,175.319,0.675,step22 · B 寄存器配对,22 B 寄存器配对,step22,按 HMMA 操作数顺序加载 B，砍掉 5500 万条 MOV
+23,156.520,0.756,step23 · A 普通加载,,step23-25,A 改普通 shared load（退回）
+24,175.319,0.675,step24 · 蛇形 MMA,,step23-25,蛇形 MMA 顺序（与 step22 持平）
+25,176.821,0.669,step25 · 调整预取时机,,step23-25,将远处预取挪至两次 K16 计算之间
+26,149.284,0.793,step26 · Warp 64×64,,step26-28,寄存器涨至 242，驻留 warp 减半导致掉速
+27,173.634,0.682,step27 · K64 双缓冲,,step26-28,K64 + 双缓冲减少 LDGSTS 但出现寄存器 spill
+28,175.054,0.676,step28 · K64 预取 A,,step26-28,在 K64 上双槽预取 A fragment（未超 step25）
+29,208.976,0.566,step29 · 四槽展开,29 四槽展开 209.0 (85.9%),step29,完整 tile 快速路径 + 四槽显式展开，指令数降 42.2%

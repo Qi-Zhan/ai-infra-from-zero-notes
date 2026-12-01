@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 192" role="img" aria-label="Three tensor sharding states P, S(d), R and collective communication transitions">
+  <defs>
+    <marker id="ss-arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1.4 1.4 L 6.4 4 L 1.4 6.6" fill="none" stroke="var(--muted, #6e7480)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ss-arr-hl" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1.4 1.4 L 6.4 4 L 1.4 6.6" fill="none" stroke="var(--insight-border, #1a4b9c)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      .node    { fill: var(--surface-elevated, #ffffff); stroke: var(--border-strong, #b8b3a8); stroke-width: 1.1; }
+      .node-s  { fill: var(--insight-bg, rgba(26, 75, 156, 0.12)); stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.75; stroke-width: 1.15; }
+
+      .edge    { fill: none; stroke: var(--muted, #6e7480); stroke-width: 1.15; stroke-linecap: round; }
+      .edge-hl { fill: none; stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.78; stroke-width: 1.2; stroke-linecap: round; }
+      .edge-ds { fill: none; stroke: var(--muted, #7a808c); stroke-width: 1.05; stroke-dasharray: 3.5 3; stroke-linecap: round; }
+
+      .t-title { font-size: 12px; font-weight: 640; fill: var(--fg, #16181d); }
+      .t-sub   { font-size: 10px; fill: var(--muted, #6e7480); }
+      .t-op    { font-size: 10.5px; font-weight: 620; fill: var(--fg, #16181d); }
+      .t-op-hl { font-size: 10.5px; font-weight: 620; fill: var(--insight-border, #1a4b9c); }
+      .t-cost  { font-size: 9.5px; fill: var(--muted, #6e7480); }
+    </style>
+  </defs>
+
+  <!-- Top sweeping arc: P -> R (AllReduce = 2Ψ) -->
+  <path d="M 124 86 C 124 24, 636 24, 636 84" class="edge" marker-end="url(#ss-arr)"/>
+  <text x="380" y="27" text-anchor="middle" class="f-mono t-op">AllReduce <tspan class="t-cost">(2Ψ)</tspan></text>
+
+  <!-- Node 1: P · Partial (x = 52..196, cx = 124) -->
+  <rect x="52" y="86" width="144" height="48" rx="6" class="node"/>
+  <text x="124" y="106" text-anchor="middle" class="f-mono t-title">P · Partial</text>
+  <text x="124" y="123" text-anchor="middle" class="f-sans t-sub">切收缩维产生的局部和</text>
+
+  <!-- Decomposed leg 1: P -> S(d) (ReduceScatter = 1Ψ) -->
+  <line x1="196" y1="110" x2="304" y2="110" class="edge-hl" marker-end="url(#ss-arr-hl)"/>
+  <text x="250" y="99"  text-anchor="middle" class="f-mono t-op-hl">ReduceScatter</text>
+  <text x="250" y="125" text-anchor="middle" class="f-mono t-cost">1Ψ</text>
+
+  <!-- Node 2: S(d) · Shard (x = 308..452, cx = 380) -->
+  <rect x="308" y="86" width="144" height="48" rx="6" class="node-s"/>
+  <text x="380" y="106" text-anchor="middle" class="f-mono t-title">S(d) · Shard</text>
+  <text x="380" y="123" text-anchor="middle" class="f-sans t-sub">沿第 d 维分片（显存 1/N）</text>
+
+  <!-- Decomposed leg 2: S(d) -> R (AllGather = 1Ψ) & local slice R -> S(d) -->
+  <line x1="452" y1="101" x2="560" y2="101" class="edge-hl" marker-end="url(#ss-arr-hl)"/>
+  <text x="506" y="91"  text-anchor="middle" class="f-mono t-op-hl">AllGather <tspan class="t-cost">(1Ψ)</tspan></text>
+
+  <line x1="564" y1="120" x2="456" y2="120" class="edge-ds" marker-end="url(#ss-arr)"/>
+  <text x="508" y="136" text-anchor="middle" class="f-sans t-cost">本地切片 (0 通信)</text>
+
+  <!-- Node 3: R · Replicate (x = 564..708, cx = 636) -->
+  <rect x="564" y="86" width="144" height="48" rx="6" class="node"/>
+  <text x="636" y="106" text-anchor="middle" class="f-mono t-title">R · Replicate</text>
+  <text x="636" y="123" text-anchor="middle" class="f-sans t-sub">每卡保存完整副本</text>
+
+  <!-- Self-loop under S(d): S(d1) -> S(d2) (All-to-All) -->
+  <path d="M 354 134 C 344 172, 416 172, 406 136" class="edge" marker-end="url(#ss-arr)"/>
+  <text x="380" y="180" text-anchor="middle" class="f-mono t-op">All-to-All：<tspan class="t-cost">S(d₁) → S(d₂)</tspan></text>
+</svg>

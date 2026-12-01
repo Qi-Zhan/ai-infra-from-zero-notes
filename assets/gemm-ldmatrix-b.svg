@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" role="img" aria-label="B fragment register layout in step21 vs step22 for HMMA.16816">
+  <defs>
+    <marker id="gl-arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1.4 1.4 L 6.4 4 L 1.4 6.6" fill="none" stroke="var(--muted, #7a808c)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      .div-v   { stroke: var(--border, #dcd8ce); stroke-width: 1; stroke-dasharray: 3 3; }
+
+      .cell-pq { fill: var(--insight-bg, rgba(26, 75, 156, 0.14)); stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.65; stroke-width: 1; }
+      .cell-rs { fill: var(--surface, #f4f2ec); stroke: var(--muted, #7a808c); stroke-width: 1; }
+      .box-op  { fill: var(--surface-elevated, #ffffff); stroke: var(--border-strong, #b8b3a8); stroke-width: 1.05; }
+      .box-mov { fill: var(--warning-bg, rgba(180, 83, 9, 0.10)); stroke: var(--warning-border, #b45309); stroke-opacity: 0.62; stroke-width: 1; stroke-dasharray: 4 3; }
+
+      .edge    { fill: none; stroke: var(--muted, #7a808c); stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-pq { fill: none; stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.72; stroke-width: 1.1; stroke-linecap: round; }
+
+      .t-title { font-size: 12px; font-weight: 620; fill: var(--fg, #16181d); }
+      .t-sub   { font-size: 10px; fill: var(--muted, #6e7480); }
+      .t-blk   { font-size: 11px; font-weight: 650; fill: var(--fg, #16181d); }
+      .t-lane  { font-size: 9px; fill: var(--muted, #6e7480); }
+      .t-reg   { font-size: 9.5px; font-weight: 600; fill: var(--muted, #6e7480); }
+      .t-mov   { font-size: 10px; font-weight: 600; fill: var(--warning-border, #b45309); }
+      .t-ok    { font-size: 10px; font-weight: 600; fill: var(--insight-border, #1a4b9c); }
+    </style>
+  </defs>
+
+  <!-- Center divider -->
+  <line x1="380" y1="16" x2="380" y2="264" class="div-v"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LEFT · step21 (b0=P, b1=R, b2=Q, b3=S -> extra IMAD.MOV)
+       cx = 190
+       ═══════════════════════════════════════════════════════════ -->
+  <g transform="translate(190, 0)">
+    <text x="0" y="22" text-anchor="middle" class="f-sans t-title">step21：A、B 共用加载顺序</text>
+
+    <!-- B 16x16 logical tile (2x2 of 8x8 blocks) -->
+    <text x="-44" y="42" text-anchor="middle" class="f-mono t-lane">k 0..7</text>
+    <text x="44"  y="42" text-anchor="middle" class="f-mono t-lane">k 8..15</text>
+    <text x="-94" y="64" text-anchor="end" class="f-mono t-lane">n 0..7</text>
+    <text x="-94" y="92" text-anchor="end" class="f-mono t-lane">n 8..15</text>
+
+    <rect x="-86" y="48" width="84" height="26" rx="3" class="cell-pq"/>
+    <text x="-44" y="64.5" text-anchor="middle" class="f-mono t-blk">P <tspan class="t-lane">(L0–7)</tspan></text>
+    <rect x="2"   y="48" width="84" height="26" rx="3" class="cell-pq"/>
+    <text x="44"  y="64.5" text-anchor="middle" class="f-mono t-blk">Q <tspan class="t-lane">(L16–23)</tspan></text>
+
+    <rect x="-86" y="76" width="84" height="26" rx="3" class="cell-rs"/>
+    <text x="-44" y="92.5" text-anchor="middle" class="f-mono t-blk">R <tspan class="t-lane">(L8–15)</tspan></text>
+    <rect x="2"   y="76" width="84" height="26" rx="3" class="cell-rs"/>
+    <text x="44"  y="92.5" text-anchor="middle" class="f-mono t-blk">S <tspan class="t-lane">(L24–31)</tspan></text>
+
+    <line x1="0" y1="104" x2="0" y2="124" class="edge" marker-end="url(#gl-arr)"/>
+    <text x="8" y="118" class="f-mono t-lane">ldmatrix.x4</text>
+
+    <!-- 4 registers: b[0..3] = P, R, Q, S -->
+    <rect x="-124" y="128" width="58" height="24" rx="3" class="cell-pq"/>
+    <text x="-95"  y="144" text-anchor="middle" class="f-mono t-blk">P</text>
+    <text x="-95"  y="164" text-anchor="middle" class="f-mono t-reg">b[0]</text>
+
+    <rect x="-61"  y="128" width="58" height="24" rx="3" class="cell-rs"/>
+    <text x="-32"  y="144" text-anchor="middle" class="f-mono t-blk">R</text>
+    <text x="-32"  y="164" text-anchor="middle" class="f-mono t-reg">b[1]</text>
+
+    <rect x="2"    y="128" width="58" height="24" rx="3" class="cell-pq"/>
+    <text x="31"   y="144" text-anchor="middle" class="f-mono t-blk">Q</text>
+    <text x="31"   y="164" text-anchor="middle" class="f-mono t-reg">b[2]</text>
+
+    <rect x="65"   y="128" width="58" height="24" rx="3" class="cell-rs"/>
+    <text x="94"   y="144" text-anchor="middle" class="f-mono t-blk">S</text>
+    <text x="94"   y="164" text-anchor="middle" class="f-mono t-reg">b[3]</text>
+
+    <!-- Scattered pick -> IMAD.MOV box -->
+    <path d="M -95 168 L -95 178 L 31 178 L 31 168" class="edge-pq"/>
+    <line x1="-32" y1="178" x2="-32" y2="190" class="edge-pq" marker-end="url(#gl-arr)"/>
+
+    <rect x="-124" y="192" width="248" height="26" rx="4" class="box-mov"/>
+    <text x="0" y="209" text-anchor="middle" class="f-mono t-mov">IMAD.MOV.U32 凑连续寄存器对（5,707 万次）</text>
+
+    <line x1="-58" y1="218" x2="-58" y2="233" class="edge" marker-end="url(#gl-arr)"/>
+    <line x1="58"  y1="218" x2="58"  y2="233" class="edge" marker-end="url(#gl-arr)"/>
+
+    <rect x="-124" y="235" width="118" height="24" rx="4" class="box-op"/>
+    <text x="-65"  y="251" text-anchor="middle" class="f-mono t-sub">HMMA #1 (P, Q)</text>
+    <rect x="6"    y="235" width="118" height="24" rx="4" class="box-op"/>
+    <text x="65"   y="251" text-anchor="middle" class="f-mono t-sub">HMMA #2 (R, S)</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RIGHT · step22 (b0=P, b1=Q, b2=R, b3=S -> direct HMMA)
+       cx = 570
+       ═══════════════════════════════════════════════════════════ -->
+  <g transform="translate(570, 0)">
+    <text x="0" y="22" text-anchor="middle" class="f-sans t-title">step22：对调中间两组 lane 地址</text>
+
+    <!-- B 16x16 logical tile with swapped L8-15 / L16-23 -->
+    <text x="-44" y="42" text-anchor="middle" class="f-mono t-lane">k 0..7</text>
+    <text x="44"  y="42" text-anchor="middle" class="f-mono t-lane">k 8..15</text>
+    <text x="-94" y="64" text-anchor="end" class="f-mono t-lane">n 0..7</text>
+    <text x="-94" y="92" text-anchor="end" class="f-mono t-lane">n 8..15</text>
+
+    <rect x="-86" y="48" width="84" height="26" rx="3" class="cell-pq"/>
+    <text x="-44" y="64.5" text-anchor="middle" class="f-mono t-blk">P <tspan class="t-lane">(L0–7)</tspan></text>
+    <rect x="2"   y="48" width="84" height="26" rx="3" class="cell-pq"/>
+    <text x="44"  y="64.5" text-anchor="middle" class="f-mono t-blk">Q <tspan class="t-ok">(L8–15)</tspan></text>
+
+    <rect x="-86" y="76" width="84" height="26" rx="3" class="cell-rs"/>
+    <text x="-44" y="92.5" text-anchor="middle" class="f-mono t-blk">R <tspan class="t-ok">(L16–23)</tspan></text>
+    <rect x="2"   y="76" width="84" height="26" rx="3" class="cell-rs"/>
+    <text x="44"  y="92.5" text-anchor="middle" class="f-mono t-blk">S <tspan class="t-lane">(L24–31)</tspan></text>
+
+    <line x1="0" y1="104" x2="0" y2="124" class="edge" marker-end="url(#gl-arr)"/>
+    <text x="8" y="118" class="f-mono t-lane">ldmatrix.x4</text>
+
+    <!-- 4 registers: b[0..3] = P, Q, R, S -->
+    <rect x="-124" y="128" width="58" height="24" rx="3" class="cell-pq"/>
+    <text x="-95"  y="144" text-anchor="middle" class="f-mono t-blk">P</text>
+    <text x="-95"  y="164" text-anchor="middle" class="f-mono t-reg">b[0]</text>
+
+    <rect x="-61"  y="128" width="58" height="24" rx="3" class="cell-pq"/>
+    <text x="-32"  y="144" text-anchor="middle" class="f-mono t-blk">Q</text>
+    <text x="-32"  y="164" text-anchor="middle" class="f-mono t-reg">b[1]</text>
+
+    <rect x="2"    y="128" width="58" height="24" rx="3" class="cell-rs"/>
+    <text x="31"   y="144" text-anchor="middle" class="f-mono t-blk">R</text>
+    <text x="31"   y="164" text-anchor="middle" class="f-mono t-reg">b[2]</text>
+
+    <rect x="65"   y="128" width="58" height="24" rx="3" class="cell-rs"/>
+    <text x="94"   y="144" text-anchor="middle" class="f-mono t-blk">S</text>
+    <text x="94"   y="164" text-anchor="middle" class="f-mono t-reg">b[3]</text>
+
+    <!-- Direct contiguous pair brackets into HMMA -->
+    <path d="M -95 168 L -95 178 L -32 178 L -32 168" class="edge-pq"/>
+    <line x1="-63.5" y1="178" x2="-63.5" y2="233" class="edge-pq" marker-end="url(#gl-arr)"/>
+
+    <path d="M 31 168 L 31 178 L 94 178 L 94 168" class="edge"/>
+    <line x1="62.5" y1="178" x2="62.5" y2="233" class="edge" marker-end="url(#gl-arr)"/>
+
+    <text x="0" y="202" text-anchor="middle" class="f-sans t-ok">直接按对送入</text>
+    <text x="0" y="216" text-anchor="middle" class="f-sans t-ok">零额外搬移</text>
+
+    <rect x="-124" y="235" width="118" height="24" rx="4" class="box-op"/>
+    <text x="-65"  y="251" text-anchor="middle" class="f-mono t-sub">HMMA #1 (b0, b1)</text>
+    <rect x="6"    y="235" width="118" height="24" rx="4" class="box-op"/>
+    <text x="65"   y="251" text-anchor="middle" class="f-mono t-sub">HMMA #2 (b2, b3)</text>
+  </g>
+</svg>

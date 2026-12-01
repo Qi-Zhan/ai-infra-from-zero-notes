@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 396" role="img" aria-label="Tall-and-skinny Q, K, V matrices exploding into SxS intermediate vs tiled linear attention">
+  <defs>
+    <style>
+      .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      .div-h   { stroke: var(--border, #dcd8ce); stroke-width: 1; stroke-dasharray: 3 3; }
+
+      .mat     { fill: var(--surface, #f4f2ec); stroke: var(--muted, #7a808c); stroke-width: 1.05; }
+      .mat-big { fill: var(--warning-bg, rgba(180, 83, 9, 0.08)); stroke: var(--warning-border, #b45309); stroke-opacity: 0.68; stroke-width: 1.1; stroke-dasharray: 4 3; }
+      .mat-gh  { fill: none; stroke: var(--border-strong, #c9c4b8); stroke-width: 1; stroke-dasharray: 4 3; }
+
+      .tile    { fill: var(--insight-bg, rgba(26, 75, 156, 0.18)); stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.8; stroke-width: 1.1; }
+      .tile-s  { fill: var(--tip-bg, rgba(15, 118, 110, 0.16)); stroke: var(--tip-border, #0f766e); stroke-opacity: 0.85; stroke-width: 1.15; }
+
+      .t-sec   { font-size: 12px; font-weight: 620; fill: var(--fg, #16181d); }
+      .t-note  { font-size: 10.5px; fill: var(--muted, #6e7480); }
+      .t-lbl   { font-size: 11px; font-weight: 620; fill: var(--fg, #16181d); }
+      .t-dim   { font-size: 9.5px; fill: var(--muted, #6e7480); }
+      .t-op    { font-size: 14px; font-weight: 560; fill: var(--muted, #6e7480); }
+      .t-warn  { font-size: 10.5px; font-weight: 600; fill: var(--warning-border, #b45309); }
+      .t-sram  { font-size: 10px; font-weight: 600; fill: var(--tip-border, #0f766e); }
+      .t-acc   { font-size: 10px; font-weight: 600; fill: var(--insight-border, #1a4b9c); }
+    </style>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       ROW 1 · 朴素展开：(Q @ K^T) @ V 必须物化巨大的 S × S 矩阵
+       Geometry (S = 128px, D = 20px -> aspect ratio 6.4 : 1):
+         Q   : x = 136..156 (w=20,  h=128)
+         ×   : cx = 171
+         K^T : x = 186..314 (w=128, h=20)
+         =   : cx = 329
+         S   : x = 344..472 (w=128, h=128)
+         ×   : cx = 487
+         V   : x = 502..522 (w=20,  h=128)
+         =   : cx = 539
+         O   : x = 556..576 (w=20,  h=128)
+       Total span: 136..576 (w = 440, centered with side room for labels)
+       ═══════════════════════════════════════════════════════════ -->
+  <text x="20" y="22" class="f-sans t-sec">(a) 朴素展开：长远大于宽（S ≫ D），中间结果 S × S 体积爆炸</text>
+
+  <g transform="translate(24, 40)">
+    <!-- Q [S, D] -->
+    <rect x="136" y="0" width="20" height="128" rx="2" class="mat"/>
+    <text x="146" y="68" text-anchor="middle" class="f-mono t-lbl">Q</text>
+    <text x="146" y="143" text-anchor="middle" class="f-mono t-dim">S×D</text>
+
+    <text x="171" y="69" text-anchor="middle" class="f-sans t-op">×</text>
+
+    <!-- K^T [D, S] (vertically centered at y = 54..74) -->
+    <rect x="186" y="54" width="128" height="20" rx="2" class="mat"/>
+    <text x="250" y="68" text-anchor="middle" class="f-mono t-lbl">Kᵀ</text>
+    <text x="250" y="90" text-anchor="middle" class="f-mono t-dim">D×S</text>
+
+    <text x="329" y="69" text-anchor="middle" class="f-sans t-op">=</text>
+
+    <!-- S = Q K^T [S, S] -->
+    <rect x="344" y="0" width="128" height="128" rx="3" class="mat-big"/>
+    <text x="408" y="58" text-anchor="middle" class="f-mono t-lbl">S = QKᵀ</text>
+    <text x="408" y="74" text-anchor="middle" class="f-mono t-warn">S × S</text>
+    <text x="408" y="90" text-anchor="middle" class="f-sans t-warn">完整写回 HBM</text>
+    <text x="408" y="143" text-anchor="middle" class="f-mono t-dim">O(S²) 显存与带宽</text>
+
+    <text x="487" y="69" text-anchor="middle" class="f-sans t-op">×</text>
+
+    <!-- V [S, D] -->
+    <rect x="502" y="0" width="20" height="128" rx="2" class="mat"/>
+    <text x="512" y="68" text-anchor="middle" class="f-mono t-lbl">V</text>
+    <text x="512" y="143" text-anchor="middle" class="f-mono t-dim">S×D</text>
+
+    <text x="539" y="69" text-anchor="middle" class="f-sans t-op">=</text>
+
+    <!-- O [S, D] -->
+    <rect x="556" y="0" width="20" height="128" rx="2" class="mat"/>
+    <text x="566" y="68" text-anchor="middle" class="f-mono t-lbl">O</text>
+    <text x="566" y="143" text-anchor="middle" class="f-mono t-dim">S×D</text>
+  </g>
+
+  <line x1="20" y1="198" x2="740" y2="198" class="div-h"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       ROW 2 · 无 Softmax 分块（Trivial Tiling）：仅在片上 SRAM 产生 Br × Bc
+       ═══════════════════════════════════════════════════════════ -->
+  <text x="20" y="220" class="f-sans t-sec">(b) 保留逐元素非线性 ψ（去掉行归约）：按块累加 Oᵢ = Σⱼ ψ(Qᵢ Kⱼᵀ) Vⱼ，全程不落盘 S × S</text>
+
+  <g transform="translate(24, 238)">
+    <!-- Q [S, D] with Q_i slice at y = 26..48 (Br = 22) -->
+    <rect x="136" y="0" width="20" height="128" rx="2" class="mat"/>
+    <rect x="136" y="26" width="20" height="22" rx="1.5" class="tile"/>
+    <text x="128" y="40.5" text-anchor="end" class="f-mono t-acc">Qᵢ (Br×D)</text>
+    <text x="146" y="143" text-anchor="middle" class="f-mono t-dim">Q</text>
+
+    <text x="171" y="69" text-anchor="middle" class="f-sans t-op">×</text>
+
+    <!-- K^T [D, S] with K_j^T slice at x = 238..260 (Bc = 22) -->
+    <rect x="186" y="54" width="128" height="20" rx="2" class="mat"/>
+    <rect x="238" y="54" width="22" height="20" rx="1.5" class="tile"/>
+    <text x="249" y="45" text-anchor="middle" class="f-mono t-acc">Kⱼᵀ (D×Bc)</text>
+    <text x="250" y="90" text-anchor="middle" class="f-mono t-dim">Kᵀ</text>
+
+    <text x="329" y="69" text-anchor="middle" class="f-sans t-op">=</text>
+
+    <!-- Ghost S [S, S] with ONLY tiny on-chip tile S_ij (22x22) at (396, 26) -->
+    <rect x="344" y="0" width="128" height="128" rx="3" class="mat-gh"/>
+    <rect x="396" y="26" width="22" height="22" rx="2" class="tile-s"/>
+    <text x="407" y="40.5" text-anchor="middle" class="f-mono t-sram">Sᵢⱼ</text>
+    <text x="408" y="66" text-anchor="middle" class="f-mono t-sram">Br × Bc（片上 SRAM）</text>
+    <text x="408" y="84" text-anchor="middle" class="f-sans t-dim">算完即乘 Vⱼ，不写回 HBM</text>
+    <text x="408" y="143" text-anchor="middle" class="f-mono t-dim">其余区域从未物化</text>
+
+    <text x="487" y="69" text-anchor="middle" class="f-sans t-op">×</text>
+
+    <!-- V [S, D] with V_j slice at y = 52..74 (Bc = 22) -->
+    <rect x="502" y="0" width="20" height="128" rx="2" class="mat"/>
+    <rect x="502" y="52" width="20" height="22" rx="1.5" class="tile"/>
+    <text x="512" y="143" text-anchor="middle" class="f-mono t-dim">Vⱼ</text>
+
+    <text x="539" y="69" text-anchor="middle" class="f-mono t-op">+=</text>
+
+    <!-- O [S, D] with O_i slice at y = 26..48 (Br = 22) -->
+    <rect x="556" y="0" width="20" height="128" rx="2" class="mat"/>
+    <rect x="556" y="26" width="20" height="22" rx="1.5" class="tile"/>
+    <text x="584" y="40.5" text-anchor="start" class="f-mono t-acc">Oᵢ (Br×D)</text>
+    <text x="566" y="143" text-anchor="middle" class="f-mono t-dim">O</text>
+  </g>
+</svg>

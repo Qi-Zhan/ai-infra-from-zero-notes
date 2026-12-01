@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 824" role="img" aria-label="Transformer Decoder (2017) vs Qwen3 Dense">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1.5 1.2 L 6.2 4 L 1.5 6.8" fill="none" stroke="var(--muted, #7c828d)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-soft" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1.5 1.2 L 6.2 4 L 1.5 6.8" fill="none" stroke="var(--border-strong, #b8b3a8)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="pill-shadow" x="-6%" y="-12%" width="112%" height="136%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#0f172a" flood-opacity="0.045"/>
+    </filter>
+    <style>
+      .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      .col-old { font-size: 13px; font-weight: 600; fill: var(--muted, #6e7480); letter-spacing: -0.01em; }
+      .col-new { font-size: 13px; font-weight: 650; fill: var(--fg, #16181d); letter-spacing: -0.01em; }
+      .tag-old { fill: var(--surface, #f1efe9); }
+      .tag-new { fill: var(--accent-soft, rgba(26, 75, 156, 0.09)); }
+      .tag-txt-old { font-size: 10px; font-weight: 600; fill: var(--muted, #6e7480); }
+      .tag-txt-new { font-size: 10px; font-weight: 600; fill: var(--accent, #1a4b9c); }
+
+      .t-io     { font-size: 11.5px; font-weight: 560; fill: var(--fg, #16181d); }
+      .t-io-m   { font-size: 11.5px; font-weight: 520; fill: var(--muted, #6e7480); }
+      .t-dim    { font-size: 10.5px; fill: var(--muted-faint, #9aa0ab); }
+      .t-node   { font-size: 11.5px; font-weight: 560; fill: var(--fg, #16181d); }
+      .t-node-o { font-size: 11.5px; font-weight: 520; fill: var(--fg-secondary, #383d47); }
+      .t-sm     { font-size: 10.5px; font-weight: 540; fill: var(--fg, #16181d); }
+      .t-sm-o   { font-size: 10.5px; font-weight: 500; fill: var(--fg-secondary, #474d59); }
+      .t-grp    { font-size: 10px; font-weight: 620; letter-spacing: 0.04em; text-transform: uppercase; fill: var(--muted, #6e7480); }
+
+      .edge { fill: none; stroke: var(--muted, #7c828d); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+      .rail { fill: none; stroke: var(--border-strong, #c5c0b4); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+
+      .layer-frame { fill: var(--surface, #f4f2ec); fill-opacity: 0.52; stroke: var(--border, #e4e0d6); stroke-width: 1; }
+      .plate-old   { fill: var(--surface, #ece9e1); fill-opacity: 0.72; stroke: none; }
+      .plate-attn  { fill: var(--insight-bg, rgba(26, 75, 156, 0.055)); stroke: none; }
+      .plate-mlp   { fill: var(--warning-bg, rgba(180, 83, 9, 0.06)); stroke: none; }
+
+      .pill      { fill: var(--surface-elevated, #ffffff); stroke: var(--border, #e2ded4); stroke-width: 1; filter: url(#pill-shadow); }
+      .pill-old  { fill: var(--surface-elevated, #ffffff); stroke: var(--border, #e2ded4); stroke-width: 1; }
+      .pill-norm { fill: var(--tip-bg, rgba(15, 118, 110, 0.09)); stroke: var(--tip-border, #0f766e); stroke-opacity: 0.34; stroke-width: 1; }
+      .pill-attn { fill: var(--surface-elevated, #ffffff); stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.28; stroke-width: 1; filter: url(#pill-shadow); }
+      .pill-rope { fill: var(--insight-bg, rgba(26, 75, 156, 0.1)); stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.38; stroke-width: 1; }
+      .pill-mlp  { fill: var(--surface-elevated, #ffffff); stroke: var(--warning-border, #b45309); stroke-opacity: 0.28; stroke-width: 1; filter: url(#pill-shadow); }
+
+      .op-circle { fill: var(--surface-elevated, #ffffff); stroke: var(--border-strong, #c9c4b8); stroke-width: 1.15; }
+      .op-txt    { font-size: 13px; font-weight: 560; fill: var(--fg, #16181d); }
+    </style>
+  </defs>
+
+  <!-- Column Headers -->
+  <g transform="translate(178, 24)">
+    <text x="20" y="4" text-anchor="end" class="f-sans col-old">Transformer Decoder</text>
+    <rect x="28" y="-9" width="42" height="18" rx="9" class="tag-old"/>
+    <text x="49" y="3.5" text-anchor="middle" class="f-mono tag-txt-old">2017</text>
+  </g>
+  <g transform="translate(558, 24)">
+    <text x="0" y="4" text-anchor="middle" class="f-sans col-new">Qwen3 Dense</text>
+  </g>
+
+  <!-- Quiet vertical divider -->
+  <line x1="332" y1="52" x2="332" y2="804" stroke="var(--border, #e6e3da)" stroke-width="1"/>
+
+  <!-- LEFT COLUMN · Transformer Decoder (2017, Post-Norm) -->
+  <text x="178" y="64" text-anchor="middle" class="f-mono t-io-m">input_ids <tspan class="t-dim">[B, S]</tspan></text>
+  <line x1="178" y1="72" x2="178" y2="87" class="edge" marker-end="url(#arr)"/>
+
+  <rect x="96" y="89" width="164" height="30" rx="8" class="pill-old"/>
+  <text x="178" y="108" text-anchor="middle" class="f-sans t-node-o">Token Embedding</text>
+  <line x1="178" y1="119" x2="178" y2="132" class="edge" marker-end="url(#arr)"/>
+
+  <rect x="28" y="133" width="106" height="24" rx="7" class="pill-old"/>
+  <text x="81" y="149" text-anchor="middle" class="f-sans t-sm-o">Positional Enc</text>
+  <line x1="134" y1="145" x2="164" y2="145" class="edge" marker-end="url(#arr)"/>
+  <circle cx="178" cy="145" r="10.5" class="op-circle"/>
+  <text x="178" y="149.5" text-anchor="middle" class="f-mono op-txt">+</text>
+
+  <!-- Outer × L Frame (y = 172..690, matched with Right) -->
+  <rect x="24" y="172" width="284" height="518" rx="16" class="layer-frame"/>
+  <text x="294" y="191" text-anchor="end" class="f-mono t-grp">× L</text>
+
+  <!-- Residual 1 -> Add & LayerNorm -->
+  <circle cx="178" cy="196" r="2.6" fill="var(--border-strong, #b8b3a8)"/>
+  <path d="M 178 196 L 56 196 Q 46 196 46 206 L 46 404 Q 46 414 56 414 L 92 414" class="rail" marker-end="url(#arr-soft)"/>
+
+  <!-- Masked MHA Plate -->
+  <rect x="68" y="210" width="220" height="170" rx="12" class="plate-old"/>
+  <text x="82" y="227" class="f-mono t-grp">Masked MHA</text>
+
+  <line x1="178" y1="155.5" x2="178" y2="250" class="edge" marker-end="url(#arr)"/>
+  <path d="M 178 232 C 178 244 112 238 112 250" class="edge" marker-end="url(#arr)"/>
+  <path d="M 178 232 C 178 244 244 238 244 250" class="edge" marker-end="url(#arr)"/>
+
+  <rect x="84" y="252" width="56" height="26" rx="7" class="pill-old"/>
+  <text x="112" y="269" text-anchor="middle" class="f-sans t-sm-o">Q</text>
+  <rect x="150" y="252" width="56" height="26" rx="7" class="pill-old"/>
+  <text x="178" y="269" text-anchor="middle" class="f-sans t-sm-o">K</text>
+  <rect x="216" y="252" width="56" height="26" rx="7" class="pill-old"/>
+  <text x="244" y="269" text-anchor="middle" class="f-sans t-sm-o">V</text>
+
+  <line x1="112" y1="278" x2="112" y2="298" class="edge" marker-end="url(#arr)"/>
+  <line x1="178" y1="278" x2="178" y2="298" class="edge" marker-end="url(#arr)"/>
+  <line x1="244" y1="278" x2="244" y2="298" class="edge" marker-end="url(#arr)"/>
+
+  <rect x="84" y="300" width="188" height="28" rx="7" class="pill-old"/>
+  <text x="178" y="318" text-anchor="middle" class="f-sans t-sm-o">Causal Attention</text>
+  <line x1="178" y1="328" x2="178" y2="342" class="edge" marker-end="url(#arr)"/>
+
+  <rect x="122" y="344" width="112" height="24" rx="7" class="pill-old"/>
+  <text x="178" y="360" text-anchor="middle" class="f-sans t-sm-o">O Proj</text>
+  <line x1="178" y1="368" x2="178" y2="397" class="edge" marker-end="url(#arr)"/>
+
+  <!-- Post-Norm 1 -->
+  <rect x="94" y="399" width="168" height="30" rx="8" class="pill"/>
+  <text x="178" y="418" text-anchor="middle" class="f-sans t-node-o">Add &amp; LayerNorm</text>
+  <line x1="178" y1="429" x2="178" y2="453" class="edge" marker-end="url(#arr)"/>
+  <text x="167" y="448" text-anchor="end" class="f-mono t-dim">Q</text>
+
+  <!-- Cross-attention: the decoder supplies Q and the encoder supplies K,V. -->
+  <circle cx="178" cy="437" r="2.6" fill="var(--border-strong, #b8b3a8)"/>
+  <path d="M 178 437 H 276 Q 286 437 286 447 V 494 Q 286 504 276 504 H 264" class="rail" marker-end="url(#arr-soft)"/>
+  <text x="37" y="462" class="f-sans t-sm-o">Encoder</text>
+  <text x="37" y="477" class="f-mono t-dim">K, V</text>
+  <line x1="81" y1="468" x2="100" y2="468" class="edge" marker-end="url(#arr)"/>
+  <rect x="102" y="455" width="152" height="26" rx="7" class="pill-old"/>
+  <text x="178" y="472" text-anchor="middle" class="f-sans t-node-o">Cross-Attention</text>
+  <line x1="178" y1="481" x2="178" y2="490" class="edge" marker-end="url(#arr)"/>
+  <rect x="94" y="492" width="168" height="24" rx="7" class="pill"/>
+  <text x="178" y="508" text-anchor="middle" class="f-sans t-node-o">Add &amp; LayerNorm</text>
+
+  <!-- Feed-forward sublayer with its own residual connection. -->
+  <circle cx="178" cy="527" r="2.6" fill="var(--border-strong, #b8b3a8)"/>
+  <path d="M 178 527 H 56 Q 46 527 46 537 V 648 Q 46 658 56 658 H 92" class="rail" marker-end="url(#arr-soft)"/>
+  <rect x="68" y="538" width="220" height="90" rx="12" class="plate-old"/>
+  <text x="82" y="553" class="f-mono t-grp">Feed-Forward</text>
+  <line x1="178" y1="516" x2="178" y2="555" class="edge" marker-end="url(#arr)"/>
+  <text x="178" y="570" text-anchor="middle" class="f-sans t-sm-o">Linear (H → 4H)</text>
+  <line x1="178" y1="573" x2="178" y2="581" class="edge" marker-end="url(#arr)"/>
+  <text x="178" y="595" text-anchor="middle" class="f-sans t-sm-o">ReLU</text>
+  <line x1="178" y1="597" x2="178" y2="605" class="edge" marker-end="url(#arr)"/>
+  <text x="178" y="620" text-anchor="middle" class="f-sans t-sm-o">Linear (4H → H)</text>
+  <line x1="178" y1="625" x2="178" y2="641" class="edge" marker-end="url(#arr)"/>
+  <rect x="94" y="643" width="168" height="30" rx="8" class="pill"/>
+  <text x="178" y="662" text-anchor="middle" class="f-sans t-node-o">Add &amp; LayerNorm</text>
+
+  <!-- Output Head (aligned with Right LM Head at y=740) -->
+  <line x1="178" y1="673" x2="178" y2="738" class="edge" marker-end="url(#arr)"/>
+  <rect x="96" y="740" width="164" height="32" rx="8" class="pill-old"/>
+  <text x="178" y="760" text-anchor="middle" class="f-sans t-node-o">LM Head</text>
+  <line x1="178" y1="772" x2="178" y2="788" class="edge" marker-end="url(#arr)"/>
+  <text x="178" y="806" text-anchor="middle" class="f-mono t-io-m">logits <tspan class="t-dim">[B, S, V]</tspan></text>
+
+  <!-- RIGHT COLUMN · Qwen3 Dense (Modern Pre-Norm) -->
+  <text x="558" y="64" text-anchor="middle" class="f-mono t-io">input_ids <tspan class="t-dim">[B, S]</tspan></text>
+  <line x1="558" y1="72" x2="558" y2="87" class="edge" marker-end="url(#arr)"/>
+
+  <g data-markc-ref="model-assembly">
+    <rect x="466" y="89" width="184" height="30" rx="8" class="pill"/>
+    <text x="558" y="108" text-anchor="middle" class="f-sans t-node">Embedding</text>
+  </g>
+  <line x1="558" y1="119" x2="558" y2="201" class="edge" marker-end="url(#arr)"/>
+  <text x="570" y="148" class="f-mono t-dim">[B, S, H]</text>
+
+  <!-- Outer × L Frame (exact same y = 172..690) -->
+  <rect x="354" y="172" width="382" height="518" rx="16" class="layer-frame"/>
+  <text x="722" y="191" text-anchor="end" class="f-mono t-grp">× L</text>
+
+  <!-- Residual 1 (Pre-Norm bypass) -->
+  <circle cx="558" cy="192" r="2.6" fill="var(--border-strong, #b8b3a8)"/>
+  <path d="M 558 192 L 386 192 Q 376 192 376 202 L 376 426 Q 376 436 386 436 L 545 436" class="rail" marker-end="url(#arr)"/>
+
+  <!-- Pre-Attention RMSNorm -->
+  <g data-markc-ref="rmsnorm">
+    <rect x="480" y="203" width="156" height="28" rx="8" class="pill-norm"/>
+    <text x="558" y="221" text-anchor="middle" class="f-sans t-node" style="fill: var(--tip-border, #0f766e);">RMSNorm</text>
+  </g>
+
+  <!-- GQA Attention Soft Plate -->
+  <rect x="402" y="242" width="312" height="174" rx="12" class="plate-attn"/>
+  <text x="416" y="258" class="f-mono t-grp" style="fill: var(--insight-border, #1a4b9c);">GQA Attention</text>
+
+  <!-- Smooth Bezier fan-out starting cleanly below GQA Attention label -->
+  <line x1="558" y1="231" x2="558" y2="278" class="edge" marker-end="url(#arr)"/>
+  <path d="M 558 262 C 558 272 460 266 460 278" class="edge" marker-end="url(#arr)"/>
+  <path d="M 558 262 C 558 272 656 266 656 278" class="edge" marker-end="url(#arr)"/>
+
+  <g data-markc-ref="gqa">
+    <rect x="418" y="280" width="84" height="26" rx="7" class="pill-attn"/>
+    <text x="460" y="297" text-anchor="middle" class="f-sans t-sm">Q Proj</text>
+  </g>
+  <g data-markc-ref="gqa">
+    <rect x="516" y="280" width="84" height="26" rx="7" class="pill-attn"/>
+    <text x="558" y="297" text-anchor="middle" class="f-sans t-sm">K Proj</text>
+  </g>
+  <g data-markc-ref="gqa">
+    <rect x="614" y="280" width="84" height="26" rx="7" class="pill-attn"/>
+    <text x="656" y="297" text-anchor="middle" class="f-sans t-sm">V Proj</text>
+  </g>
+
+  <line x1="460" y1="306" x2="460" y2="316" class="edge" marker-end="url(#arr)"/>
+  <line x1="558" y1="306" x2="558" y2="316" class="edge" marker-end="url(#arr)"/>
+  <g data-markc-ref="rope">
+    <rect x="414" y="318" width="92" height="22" rx="6" class="pill-rope"/>
+    <text x="460" y="332.5" text-anchor="middle" class="f-mono" style="font-size: 9.5px; font-weight: 560; fill: var(--insight-border, #1a4b9c);">QK-Norm · RoPE</text>
+  </g>
+  <g data-markc-ref="rope">
+    <rect x="512" y="318" width="92" height="22" rx="6" class="pill-rope"/>
+    <text x="558" y="332.5" text-anchor="middle" class="f-mono" style="font-size: 9.5px; font-weight: 560; fill: var(--insight-border, #1a4b9c);">QK-Norm · RoPE</text>
+  </g>
+
+  <line x1="460" y1="340" x2="460" y2="350" class="edge" marker-end="url(#arr)"/>
+  <line x1="558" y1="340" x2="558" y2="350" class="edge" marker-end="url(#arr)"/>
+  <line x1="656" y1="306" x2="656" y2="350" class="edge" marker-end="url(#arr)"/>
+
+  <g data-markc-ref="gqa">
+    <rect x="418" y="352" width="280" height="26" rx="7" class="pill-attn"/>
+    <text x="558" y="369" text-anchor="middle" class="f-sans t-sm">Causal GQA Attention</text>
+  </g>
+  <line x1="558" y1="378" x2="558" y2="386" class="edge" marker-end="url(#arr)"/>
+
+  <g data-markc-ref="gqa">
+    <rect x="502" y="388" width="112" height="22" rx="6" class="pill-attn"/>
+    <text x="558" y="403" text-anchor="middle" class="f-sans t-sm">O Proj</text>
+  </g>
+
+  <!-- Residual Add 1 -->
+  <line x1="558" y1="410" x2="558" y2="423" class="edge" marker-end="url(#arr)"/>
+  <circle cx="558" cy="436" r="10.5" class="op-circle"/>
+  <text x="558" y="440.5" text-anchor="middle" class="f-mono op-txt">+</text>
+  <line x1="558" y1="446.5" x2="558" y2="473" class="edge" marker-end="url(#arr)"/>
+
+  <!-- Residual 2 (Pre-Norm bypass) -->
+  <circle cx="558" cy="461" r="2.6" fill="var(--border-strong, #b8b3a8)"/>
+  <path d="M 558 461 L 386 461 Q 376 461 376 471 L 376 660 Q 376 670 386 670 L 545 670" class="rail" marker-end="url(#arr)"/>
+
+  <!-- Pre-MLP RMSNorm -->
+  <g data-markc-ref="rmsnorm">
+    <rect x="480" y="475" width="156" height="28" rx="8" class="pill-norm"/>
+    <text x="558" y="493" text-anchor="middle" class="f-sans t-node" style="fill: var(--tip-border, #0f766e);">RMSNorm</text>
+  </g>
+
+  <!-- SwiGLU Soft Plate -->
+  <rect x="414" y="514" width="288" height="134" rx="12" class="plate-mlp"/>
+  <text x="428" y="530" class="f-mono t-grp" style="fill: var(--warning-border, #b45309);">SwiGLU MLP</text>
+
+  <!-- Smooth Bezier fan-out starting cleanly below SwiGLU MLP label -->
+  <line x1="558" y1="503" x2="558" y2="534" class="edge"/>
+  <path d="M 558 534 C 558 544 484 536 484 548" class="edge" marker-end="url(#arr)"/>
+  <path d="M 558 534 C 558 544 632 536 632 548" class="edge" marker-end="url(#arr)"/>
+
+  <g data-markc-ref="swiglu">
+    <rect x="428" y="550" width="112" height="26" rx="7" class="pill-mlp"/>
+    <text x="484" y="567" text-anchor="middle" class="f-sans t-sm">Gate · SiLU</text>
+  </g>
+  <g data-markc-ref="swiglu">
+    <rect x="576" y="550" width="112" height="26" rx="7" class="pill-mlp"/>
+    <text x="632" y="567" text-anchor="middle" class="f-sans t-sm">Up Proj</text>
+  </g>
+
+  <path d="M 484 576 C 484 592 522 592 545 592" class="edge" marker-end="url(#arr)"/>
+  <path d="M 632 576 C 632 592 594 592 571 592" class="edge" marker-end="url(#arr)"/>
+  <circle cx="558" cy="592" r="10" class="op-circle"/>
+  <text x="558" y="596" text-anchor="middle" class="f-mono op-txt" style="font-size: 12px;">⊙</text>
+  <line x1="558" y1="602" x2="558" y2="612" class="edge" marker-end="url(#arr)"/>
+
+  <g data-markc-ref="swiglu">
+    <rect x="492" y="614" width="132" height="24" rx="7" class="pill-mlp"/>
+    <text x="558" y="630" text-anchor="middle" class="f-sans t-sm">Down Proj</text>
+  </g>
+
+  <!-- Residual Add 2 -->
+  <line x1="558" y1="638" x2="558" y2="657" class="edge" marker-end="url(#arr)"/>
+  <circle cx="558" cy="670" r="10.5" class="op-circle"/>
+  <text x="558" y="674.5" text-anchor="middle" class="f-mono op-txt">+</text>
+
+  <!-- Final RMSNorm -->
+  <line x1="558" y1="680.5" x2="558" y2="698" class="edge" marker-end="url(#arr)"/>
+  <g data-markc-ref="rmsnorm">
+    <rect x="480" y="700" width="156" height="26" rx="8" class="pill-norm"/>
+    <text x="558" y="717" text-anchor="middle" class="f-sans t-node" style="fill: var(--tip-border, #0f766e);">Final RMSNorm</text>
+  </g>
+  <line x1="558" y1="726" x2="558" y2="738" class="edge" marker-end="url(#arr)"/>
+
+  <!-- LM Head -->
+  <g data-markc-ref="model-assembly">
+    <rect x="466" y="740" width="184" height="32" rx="8" class="pill"/>
+    <text x="558" y="760" text-anchor="middle" class="f-sans t-node">LM Head</text>
+  </g>
+  <line x1="558" y1="772" x2="558" y2="788" class="edge" marker-end="url(#arr)"/>
+  <text x="558" y="806" text-anchor="middle" class="f-mono t-io">logits <tspan class="t-dim">[B, S, V]</tspan></text>
+</svg>

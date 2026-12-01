@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 288" role="img" aria-label="Single, double, and triple buffer async copy pipeline timeline">
+  <defs>
+    <marker id="gp-arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1.4 1.4 L 6.4 4 L 1.4 6.6" fill="none" stroke="var(--muted, #7a808c)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      .div-h  { stroke: var(--border, #e2ded4); stroke-width: 1; stroke-dasharray: 3 3; }
+      .axis   { stroke: var(--border-strong, #c9c4b8); stroke-width: 1; }
+
+      .b-copy { fill: var(--surface, #f4f2ec); stroke: var(--muted, #7a808c); stroke-width: 1; }
+      .b-comp { fill: var(--insight-bg, rgba(26, 75, 156, 0.14)); stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.72; stroke-width: 1; }
+      .b-idle { fill: none; stroke: var(--border, #dcd8ce); stroke-width: 1; stroke-dasharray: 3 3; }
+
+      .t-sec  { font-size: 11.5px; font-weight: 620; fill: var(--fg, #16181d); }
+      .t-note { font-size: 10px; fill: var(--muted, #6e7480); }
+      .t-lane { font-size: 10px; font-weight: 600; fill: var(--muted, #6e7480); }
+      .t-blk  { font-size: 10px; font-weight: 600; fill: var(--fg, #16181d); }
+      .t-slot { font-size: 9px; fill: var(--muted, #6e7480); }
+      .t-wait { font-size: 9.5px; fill: var(--muted-faint, #9aa0ab); }
+    </style>
+  </defs>
+
+  <!-- Top-right legend -->
+  <rect x="556" y="10" width="12" height="10" rx="2" class="b-copy"/>
+  <text x="573" y="18.5" class="f-sans t-note">cp.async 搬运</text>
+  <rect x="656" y="10" width="12" height="10" rx="2" class="b-comp"/>
+  <text x="673" y="18.5" class="f-sans t-note">WMMA 计算</text>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       (a) step9 · 单缓冲（串行等待）
+       ═══════════════════════════════════════════════════════════ -->
+  <text x="16" y="34" class="f-sans t-sec">step9 · 单缓冲</text>
+  <text x="114" y="34" class="f-sans t-note">每轮搬完再算，搬运与计算完全串行</text>
+
+  <text x="72" y="57" text-anchor="end" class="f-mono t-lane">Copy</text>
+  <text x="72" y="83" text-anchor="end" class="f-mono t-lane">WMMA</text>
+
+  <!-- Slot width = 88, gap = 4, start x = 84 -->
+  <rect x="84"  y="43" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="128" y="56.5" text-anchor="middle" class="f-mono t-blk">T0 <tspan class="t-slot">b0</tspan></text>
+  <rect x="176" y="43" width="88" height="20" rx="3.5" class="b-idle"/>
+  <text x="220" y="56.5" text-anchor="middle" class="f-sans t-wait">空闲</text>
+  <rect x="268" y="43" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="312" y="56.5" text-anchor="middle" class="f-mono t-blk">T1 <tspan class="t-slot">b0</tspan></text>
+  <rect x="360" y="43" width="88" height="20" rx="3.5" class="b-idle"/>
+  <text x="404" y="56.5" text-anchor="middle" class="f-sans t-wait">空闲</text>
+  <rect x="452" y="43" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="496" y="56.5" text-anchor="middle" class="f-mono t-blk">T2 <tspan class="t-slot">b0</tspan></text>
+  <rect x="544" y="43" width="88" height="20" rx="3.5" class="b-idle"/>
+  <text x="588" y="56.5" text-anchor="middle" class="f-sans t-wait">空闲</text>
+
+  <rect x="84"  y="69" width="88" height="20" rx="3.5" class="b-idle"/>
+  <text x="128" y="82.5" text-anchor="middle" class="f-sans t-wait">等待</text>
+  <rect x="176" y="69" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="220" y="82.5" text-anchor="middle" class="f-mono t-blk">T0 <tspan class="t-slot">b0</tspan></text>
+  <rect x="268" y="69" width="88" height="20" rx="3.5" class="b-idle"/>
+  <text x="312" y="82.5" text-anchor="middle" class="f-sans t-wait">等待</text>
+  <rect x="360" y="69" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="404" y="82.5" text-anchor="middle" class="f-mono t-blk">T1 <tspan class="t-slot">b0</tspan></text>
+  <rect x="452" y="69" width="88" height="20" rx="3.5" class="b-idle"/>
+  <text x="496" y="82.5" text-anchor="middle" class="f-sans t-wait">等待</text>
+  <rect x="544" y="69" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="588" y="82.5" text-anchor="middle" class="f-mono t-blk">T2 <tspan class="t-slot">b0</tspan></text>
+
+  <line x1="16" y1="102" x2="744" y2="102" class="div-h"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       (b) step10 · 双缓冲（提前 1 块，wait_group 0）
+       ═══════════════════════════════════════════════════════════ -->
+  <text x="16" y="122" class="f-sans t-sec">step10 · 双缓冲</text>
+  <text x="120" y="122" class="f-sans t-note">算 T(t) 时同步预取 T(t+1)，交替复用 b0 / b1</text>
+
+  <text x="72" y="145" text-anchor="end" class="f-mono t-lane">Copy</text>
+  <text x="72" y="171" text-anchor="end" class="f-mono t-lane">WMMA</text>
+
+  <rect x="84"  y="131" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="128" y="144.5" text-anchor="middle" class="f-mono t-blk">T0 <tspan class="t-slot">b0</tspan></text>
+  <rect x="176" y="131" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="220" y="144.5" text-anchor="middle" class="f-mono t-blk">T1 <tspan class="t-slot">b1</tspan></text>
+  <rect x="268" y="131" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="312" y="144.5" text-anchor="middle" class="f-mono t-blk">T2 <tspan class="t-slot">b0</tspan></text>
+  <rect x="360" y="131" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="404" y="144.5" text-anchor="middle" class="f-mono t-blk">T3 <tspan class="t-slot">b1</tspan></text>
+  <rect x="452" y="131" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="496" y="144.5" text-anchor="middle" class="f-mono t-blk">T4 <tspan class="t-slot">b0</tspan></text>
+
+  <rect x="176" y="157" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="220" y="170.5" text-anchor="middle" class="f-mono t-blk">T0 <tspan class="t-slot">b0</tspan></text>
+  <rect x="268" y="157" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="312" y="170.5" text-anchor="middle" class="f-mono t-blk">T1 <tspan class="t-slot">b1</tspan></text>
+  <rect x="360" y="157" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="404" y="170.5" text-anchor="middle" class="f-mono t-blk">T2 <tspan class="t-slot">b0</tspan></text>
+  <rect x="452" y="157" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="496" y="170.5" text-anchor="middle" class="f-mono t-blk">T3 <tspan class="t-slot">b1</tspan></text>
+  <rect x="544" y="157" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="588" y="170.5" text-anchor="middle" class="f-mono t-blk">T4 <tspan class="t-slot">b0</tspan></text>
+
+  <line x1="16" y1="190" x2="744" y2="190" class="div-h"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       (c) step11 · 三缓冲（提前 2 块，.cg + wait_group 1）
+       ═══════════════════════════════════════════════════════════ -->
+  <text x="16" y="210" class="f-sans t-sec">step11 · 三缓冲</text>
+  <text x="120" y="210" class="f-sans t-note">启动预取 T0 / T1，算 T(t) 时提前发起 T(t+2)，允许 1 组在途（wait_group 1）</text>
+
+  <text x="72" y="233" text-anchor="end" class="f-mono t-lane">Copy</text>
+  <text x="72" y="259" text-anchor="end" class="f-mono t-lane">WMMA</text>
+
+  <!-- Prologue T0, T1 packed earlier, then steady-state T2..T5 -->
+  <rect x="84"  y="219" width="42" height="20" rx="3.5" class="b-copy"/>
+  <text x="105" y="232.5" text-anchor="middle" class="f-mono t-blk">T0</text>
+  <rect x="130" y="219" width="42" height="20" rx="3.5" class="b-copy"/>
+  <text x="151" y="232.5" text-anchor="middle" class="f-mono t-blk">T1</text>
+  <rect x="176" y="219" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="220" y="232.5" text-anchor="middle" class="f-mono t-blk">T2 <tspan class="t-slot">b2</tspan></text>
+  <rect x="268" y="219" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="312" y="232.5" text-anchor="middle" class="f-mono t-blk">T3 <tspan class="t-slot">b0</tspan></text>
+  <rect x="360" y="219" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="404" y="232.5" text-anchor="middle" class="f-mono t-blk">T4 <tspan class="t-slot">b1</tspan></text>
+  <rect x="452" y="219" width="88" height="20" rx="3.5" class="b-copy"/>
+  <text x="496" y="232.5" text-anchor="middle" class="f-mono t-blk">T5 <tspan class="t-slot">b2</tspan></text>
+
+  <rect x="176" y="245" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="220" y="258.5" text-anchor="middle" class="f-mono t-blk">T0 <tspan class="t-slot">b0</tspan></text>
+  <rect x="268" y="245" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="312" y="258.5" text-anchor="middle" class="f-mono t-blk">T1 <tspan class="t-slot">b1</tspan></text>
+  <rect x="360" y="245" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="404" y="258.5" text-anchor="middle" class="f-mono t-blk">T2 <tspan class="t-slot">b2</tspan></text>
+  <rect x="452" y="245" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="496" y="258.5" text-anchor="middle" class="f-mono t-blk">T3 <tspan class="t-slot">b0</tspan></text>
+  <rect x="544" y="245" width="88" height="20" rx="3.5" class="b-comp"/>
+  <text x="588" y="258.5" text-anchor="middle" class="f-mono t-blk">T4 <tspan class="t-slot">b1</tspan></text>
+
+  <!-- Subtle time axis arrow at bottom -->
+  <line x1="84" y1="278" x2="704" y2="278" class="axis" marker-end="url(#gp-arr)"/>
+  <text x="712" y="281.5" class="f-sans t-note">时间</text>
+</svg>

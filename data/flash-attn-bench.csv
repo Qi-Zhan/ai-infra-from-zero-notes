@@ -1,0 +1,19 @@
+seq,backend,phase,ms,annotate,peak_mib,fwd_tflops
+S = 2048,Eager,前向 (Fwd),3.846,,2164.2 MiB,8.9 TFLOP/s
+S = 2048,Eager,反向 (Bwd),5.411,9.3 ms,2164.2 MiB,8.9 TFLOP/s
+S = 2048,Triton,前向 (Fwd),0.319,,176.5 MiB,107.8 TFLOP/s
+S = 2048,Triton,反向 (Bwd),1.487,1.8 ms,176.5 MiB,107.8 TFLOP/s
+S = 2048,SDPA,前向 (Fwd),0.258,,208.8 MiB,133.2 TFLOP/s
+S = 2048,SDPA,反向 (Bwd),0.860,1.1 ms,208.8 MiB,133.2 TFLOP/s
+S = 8192,Eager,前向 (Fwd),63.872,,33232.2 MiB,8.6 TFLOP/s
+S = 8192,Eager,反向 (Bwd),82.871,146.7 ms,33232.2 MiB,8.6 TFLOP/s
+S = 8192,Triton,前向 (Fwd),3.442,,657.2 MiB,159.7 TFLOP/s
+S = 8192,Triton,反向 (Bwd),17.494,20.9 ms,657.2 MiB,159.7 TFLOP/s
+S = 8192,SDPA,前向 (Fwd),3.057,,786.3 MiB,179.8 TFLOP/s
+S = 8192,SDPA,反向 (Bwd),8.986,12.0 ms,786.3 MiB,179.8 TFLOP/s
+S = 16384,Eager,前向 (Fwd),0,OOM,OOM,-
+S = 16384,Eager,反向 (Bwd),0,,OOM,-
+S = 16384,Triton,前向 (Fwd),13.853,,1298.2 MiB,158.7 TFLOP/s
+S = 16384,Triton,反向 (Bwd),63.705,77.6 ms,1298.2 MiB,158.7 TFLOP/s
+S = 16384,SDPA,前向 (Fwd),12.057,,1556.3 MiB,182.4 TFLOP/s
+S = 16384,SDPA,反向 (Bwd),32.084,44.1 ms,1556.3 MiB,182.4 TFLOP/s
