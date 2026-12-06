@@ -3,11 +3,11 @@ export default {
     title: "从零开始的 AI Infra",
     brand: "从零开始的 AI Infra",
     favicon: "assets/favicon.svg",
+    githubRepo: "Qi-Zhan/ai-infra-from-zero-notes",
     index: "list",
     lang: "zh-CN",
   },
   docs: [
-    "00. 从零开始的 AI Infra：导言.md",
     "01. 从零开始的 AI Infra：大模型架构与训练.md",
     "02. 从零开始的 AI Infra：算子基础与 GPU 架构.md",
     "03. 从零开始的 AI Infra：融合算子与 FlashAttention.md",
