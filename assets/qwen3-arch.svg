@@ -52,7 +52,7 @@
 
   <!-- Column Headers -->
   <g transform="translate(178, 24)">
-    <text x="0" y="4" text-anchor="middle" class="f-sans col-old">GPT-1</text>
+    <text x="0" y="4" text-anchor="middle" class="f-sans col-new">GPT-1</text>
   </g>
   <g transform="translate(558, 24)">
     <text x="0" y="4" text-anchor="middle" class="f-sans col-new">Qwen3 Dense</text>
@@ -62,18 +62,18 @@
   <line x1="332" y1="52" x2="332" y2="804" stroke="var(--border, #e6e3da)" stroke-width="1"/>
 
   <!-- LEFT COLUMN · GPT-1 (Decoder-only, Post-Norm, Learned Pos Emb, GELU) -->
-  <text x="178" y="64" text-anchor="middle" class="f-mono t-io-m">input_ids <tspan class="t-dim">[B, S]</tspan></text>
+  <text x="178" y="64" text-anchor="middle" class="f-mono t-io">input_ids</text>
   <line x1="178" y1="72" x2="178" y2="87" class="edge" marker-end="url(#arr)"/>
 
-  <g data-markc-sync="embedding" tabindex="0" role="group" aria-label="GPT-1 · Token Embedding">
-    <rect x="96" y="89" width="164" height="30" rx="8" class="pill-old"/>
-    <text x="178" y="108" text-anchor="middle" class="f-sans t-node-o">Token Embedding</text>
+  <g data-markc-sync="embedding" tabindex="0" role="group" aria-label="GPT-1 · Embedding">
+    <rect x="96" y="89" width="164" height="30" rx="8" class="pill"/>
+    <text x="178" y="108" text-anchor="middle" class="f-sans t-node">Embedding</text>
   </g>
   <line x1="178" y1="119" x2="178" y2="132" class="edge" marker-end="url(#arr)"/>
 
   <g data-markc-sync="position" tabindex="0" role="group" aria-label="GPT-1 · Positional Embedding">
-    <rect x="24" y="133" width="110" height="24" rx="7" class="pill-old"/>
-    <text x="79" y="149" text-anchor="middle" class="f-sans t-sm-o">Positional Emb</text>
+    <rect x="24" y="133" width="110" height="24" rx="7" class="pill-rope"/>
+    <text x="79" y="149" text-anchor="middle" class="f-sans t-sm" style="fill: var(--insight-border, #1a4b9c);">Positional Emb</text>
   </g>
   <line x1="134" y1="145" x2="164" y2="145" class="edge" marker-end="url(#arr)"/>
   <circle cx="178" cy="145" r="10.5" class="op-circle"/>
@@ -92,48 +92,48 @@
   <path d="M 178 196 L 56 196 Q 46 196 46 206 L 46 426 Q 46 436 56 436 L 92 436" class="rail" marker-end="url(#arr-soft)"/>
 
   <!-- Masked MHA Plate (aligned with Right GQA Attention) -->
-  <g data-markc-sync="self-attention" tabindex="0" role="group" aria-label="GPT-1 · Masked MHA">
-    <rect x="68" y="224" width="220" height="176" rx="12" class="plate-old"/>
-    <text x="82" y="241" class="f-mono t-grp">Masked MHA</text>
+  <g data-markc-sync="self-attention" tabindex="0" role="group" aria-label="GPT-1 · MHA">
+    <rect x="68" y="224" width="220" height="176" rx="12" class="plate-attn"/>
+    <text x="82" y="241" class="f-mono t-grp" style="fill: var(--insight-border, #1a4b9c);">MHA</text>
 
     <line x1="178" y1="155.5" x2="178" y2="264" class="edge" marker-end="url(#arr)"/>
     <path d="M 178 246 C 178 258 112 252 112 264" class="edge" marker-end="url(#arr)"/>
     <path d="M 178 246 C 178 258 244 252 244 264" class="edge" marker-end="url(#arr)"/>
 
     <g data-markc-sync="query" tabindex="0" role="group" aria-label="GPT-1 · Q Proj">
-      <rect x="84" y="266" width="56" height="26" rx="7" class="pill-old"/>
-      <text x="112" y="283" text-anchor="middle" class="f-sans t-sm-o">Q Proj</text>
+      <rect x="84" y="266" width="56" height="26" rx="7" class="pill-attn"/>
+      <text x="112" y="283" text-anchor="middle" class="f-sans t-sm">Q Proj</text>
     </g>
     <g data-markc-sync="key" tabindex="0" role="group" aria-label="GPT-1 · K Proj">
-      <rect x="150" y="266" width="56" height="26" rx="7" class="pill-old"/>
-      <text x="178" y="283" text-anchor="middle" class="f-sans t-sm-o">K Proj</text>
+      <rect x="150" y="266" width="56" height="26" rx="7" class="pill-attn"/>
+      <text x="178" y="283" text-anchor="middle" class="f-sans t-sm">K Proj</text>
     </g>
     <g data-markc-sync="value" tabindex="0" role="group" aria-label="GPT-1 · V Proj">
-      <rect x="216" y="266" width="56" height="26" rx="7" class="pill-old"/>
-      <text x="244" y="283" text-anchor="middle" class="f-sans t-sm-o">V Proj</text>
+      <rect x="216" y="266" width="56" height="26" rx="7" class="pill-attn"/>
+      <text x="244" y="283" text-anchor="middle" class="f-sans t-sm">V Proj</text>
     </g>
 
     <line x1="112" y1="292" x2="112" y2="314" class="edge" marker-end="url(#arr)"/>
     <line x1="178" y1="292" x2="178" y2="314" class="edge" marker-end="url(#arr)"/>
     <line x1="244" y1="292" x2="244" y2="314" class="edge" marker-end="url(#arr)"/>
 
-    <g data-markc-sync="causal-attention" tabindex="0" role="group" aria-label="GPT-1 · Causal Attention">
-      <rect x="84" y="316" width="188" height="28" rx="7" class="pill-old"/>
-      <text x="178" y="334" text-anchor="middle" class="f-sans t-sm-o">Causal Attention</text>
+    <g data-markc-sync="causal-attention" tabindex="0" role="group" aria-label="GPT-1 · Attention">
+      <rect x="84" y="316" width="188" height="28" rx="7" class="pill-attn"/>
+      <text x="178" y="334" text-anchor="middle" class="f-sans t-sm">Attention</text>
     </g>
     <line x1="178" y1="344" x2="178" y2="358" class="edge" marker-end="url(#arr)"/>
 
     <g data-markc-sync="out-proj" tabindex="0" role="group" aria-label="GPT-1 · Output Projection">
-      <rect x="122" y="360" width="112" height="24" rx="7" class="pill-old"/>
-      <text x="178" y="376" text-anchor="middle" class="f-sans t-sm-o">O Proj</text>
+      <rect x="122" y="360" width="112" height="24" rx="7" class="pill-attn"/>
+      <text x="178" y="376" text-anchor="middle" class="f-sans t-sm">O Proj</text>
     </g>
   </g>
   <line x1="178" y1="384" x2="178" y2="419" class="edge" marker-end="url(#arr)"/>
 
   <!-- Post-Norm 1 (cy = 436) -->
   <g data-markc-sync="attn-add attn-norm" tabindex="0" role="group" aria-label="GPT-1 · Attention Add &amp; LayerNorm">
-    <rect x="94" y="421" width="168" height="30" rx="8" class="pill"/>
-    <text x="178" y="440" text-anchor="middle" class="f-sans t-node-o">Add &amp; LayerNorm</text>
+    <rect x="94" y="421" width="168" height="30" rx="8" class="pill-norm"/>
+    <text x="178" y="440" text-anchor="middle" class="f-sans t-node" style="fill: var(--tip-border, #0f766e);">Add &amp; LayerNorm</text>
   </g>
 
   <!-- Residual 2 -> Post-Norm 2 (aligned with Right MLP block) -->
@@ -142,47 +142,46 @@
 
   <!-- Feed-Forward Plate (aligned with Right SwiGLU MLP) -->
   <g data-markc-sync="ffn" tabindex="0" role="group" aria-label="GPT-1 · Feed-Forward (GELU)">
-    <rect x="68" y="490" width="220" height="142" rx="12" class="plate-old"/>
-    <text x="82" y="507" class="f-mono t-grp">Feed-Forward</text>
+    <rect x="68" y="490" width="220" height="142" rx="12" class="plate-mlp"/>
+    <text x="82" y="507" class="f-mono t-grp" style="fill: var(--warning-border, #b45309);">Feed-Forward</text>
 
     <line x1="178" y1="451" x2="178" y2="518" class="edge" marker-end="url(#arr)"/>
-    <rect x="108" y="520" width="140" height="24" rx="7" class="pill-old"/>
-    <text x="178" y="536" text-anchor="middle" class="f-sans t-sm-o">Linear (H → 4H)</text>
+    <rect x="108" y="520" width="140" height="24" rx="7" class="pill-mlp"/>
+    <text x="178" y="536" text-anchor="middle" class="f-sans t-sm">Linear</text>
 
     <line x1="178" y1="544" x2="178" y2="555" class="edge" marker-end="url(#arr)"/>
-    <rect x="136" y="557" width="84" height="22" rx="6" class="pill-old"/>
-    <text x="178" y="572" text-anchor="middle" class="f-sans t-sm-o">GELU</text>
+    <rect x="136" y="557" width="84" height="22" rx="6" class="pill-mlp"/>
+    <text x="178" y="572" text-anchor="middle" class="f-sans t-sm">GELU</text>
 
     <line x1="178" y1="579" x2="178" y2="590" class="edge" marker-end="url(#arr)"/>
-    <rect x="108" y="592" width="140" height="24" rx="7" class="pill-old"/>
-    <text x="178" y="608" text-anchor="middle" class="f-sans t-sm-o">Linear (4H → H)</text>
+    <rect x="108" y="592" width="140" height="24" rx="7" class="pill-mlp"/>
+    <text x="178" y="608" text-anchor="middle" class="f-sans t-sm">Linear</text>
   </g>
   <line x1="178" y1="616" x2="178" y2="648" class="edge" marker-end="url(#arr)"/>
 
   <!-- Post-Norm 2 (cy = 665) -->
   <g data-markc-sync="ffn-add ffn-norm" tabindex="0" role="group" aria-label="GPT-1 · FFN Add &amp; LayerNorm">
-    <rect x="94" y="650" width="168" height="30" rx="8" class="pill"/>
-    <text x="178" y="669" text-anchor="middle" class="f-sans t-node-o">Add &amp; LayerNorm</text>
+    <rect x="94" y="650" width="168" height="30" rx="8" class="pill-norm"/>
+    <text x="178" y="669" text-anchor="middle" class="f-sans t-node" style="fill: var(--tip-border, #0f766e);">Add &amp; LayerNorm</text>
   </g>
 
   <!-- Output Head (aligned with Right LM Head at y = 740) -->
   <line x1="178" y1="680" x2="178" y2="738" class="edge" marker-end="url(#arr)"/>
   <g data-markc-sync="lm-head" tabindex="0" role="group" aria-label="GPT-1 · LM Head">
-    <rect x="96" y="740" width="164" height="32" rx="8" class="pill-old"/>
-    <text x="178" y="760" text-anchor="middle" class="f-sans t-node-o">LM Head</text>
+    <rect x="96" y="740" width="164" height="32" rx="8" class="pill"/>
+    <text x="178" y="760" text-anchor="middle" class="f-sans t-node">LM Head</text>
   </g>
   <line x1="178" y1="772" x2="178" y2="788" class="edge" marker-end="url(#arr)"/>
-  <text x="178" y="806" text-anchor="middle" class="f-mono t-io-m">logits <tspan class="t-dim">[B, S, V]</tspan></text>
+  <text x="178" y="806" text-anchor="middle" class="f-mono t-io">logits</text>
 
   <!-- RIGHT COLUMN · Qwen3 Dense (Modern Pre-Norm) -->
-  <text x="558" y="64" text-anchor="middle" class="f-mono t-io">input_ids <tspan class="t-dim">[B, S]</tspan></text>
+  <text x="558" y="64" text-anchor="middle" class="f-mono t-io">input_ids</text>
   <line x1="558" y1="72" x2="558" y2="87" class="edge" marker-end="url(#arr)"/>
 
   <g data-markc-ref="embedding" data-markc-sync="embedding" tabindex="0" role="link" aria-label="Qwen3 · Embedding">
     <rect x="466" y="89" width="184" height="30" rx="8" class="pill"/>
     <text x="558" y="108" text-anchor="middle" class="f-sans t-node">Embedding</text>
   </g>
-  <text x="570" y="148" class="f-mono t-dim">[B, S, H]</text>
 
   <!-- Outer Decoder × L Stacked Frame (exact same y = 172..688) -->
   <rect x="359" y="177" width="382" height="516" rx="16" class="layer-stack"/>
@@ -204,9 +203,9 @@
   </g>
 
   <!-- GQA Attention Soft Plate -->
-  <g data-markc-sync="self-attention" tabindex="0" role="group" aria-label="Qwen3 · GQA Attention">
+  <g data-markc-sync="self-attention" tabindex="0" role="group" aria-label="Qwen3 · GQA">
     <rect x="402" y="242" width="312" height="174" rx="12" class="plate-attn"/>
-    <text x="416" y="258" class="f-mono t-grp" style="fill: var(--insight-border, #1a4b9c);">GQA Attention</text>
+    <text x="416" y="258" class="f-mono t-grp" style="fill: var(--insight-border, #1a4b9c);">GQA</text>
 
     <!-- Smooth Bezier fan-out starting cleanly below GQA Attention label -->
     <line x1="558" y1="231" x2="558" y2="278" class="edge" marker-end="url(#arr)"/>
@@ -241,9 +240,9 @@
     <line x1="558" y1="340" x2="558" y2="350" class="edge" marker-end="url(#arr)"/>
     <line x1="656" y1="306" x2="656" y2="350" class="edge" marker-end="url(#arr)"/>
 
-    <g data-markc-ref="gqa" data-markc-sync="causal-attention" tabindex="0" role="link" aria-label="Qwen3 · Causal GQA Attention">
+    <g data-markc-ref="gqa" data-markc-sync="causal-attention" tabindex="0" role="link" aria-label="Qwen3 · Attention">
       <rect x="418" y="352" width="280" height="26" rx="7" class="pill-attn"/>
-      <text x="558" y="369" text-anchor="middle" class="f-sans t-sm">Causal GQA Attention</text>
+      <text x="558" y="369" text-anchor="middle" class="f-sans t-sm">Attention</text>
     </g>
     <line x1="558" y1="378" x2="558" y2="386" class="edge" marker-end="url(#arr)"/>
 
@@ -324,5 +323,5 @@
     <text x="558" y="760" text-anchor="middle" class="f-sans t-node">LM Head</text>
   </g>
   <line x1="558" y1="772" x2="558" y2="788" class="edge" marker-end="url(#arr)"/>
-  <text x="558" y="806" text-anchor="middle" class="f-mono t-io">logits <tspan class="t-dim">[B, S, V]</tspan></text>
+  <text x="558" y="806" text-anchor="middle" class="f-mono t-io">logits</text>
 </svg>

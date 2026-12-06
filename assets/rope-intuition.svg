@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 252" role="img" aria-label="RoPE 旋转位置编码直觉示意">
+  <defs>
+    <marker id="rp-arr-q" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1.2 1.2 L 6.4 4 L 1.2 6.8" fill="none" stroke="var(--insight-border, #1a4b9c)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="rp-arr-k" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1.2 1.2 L 6.4 4 L 1.2 6.8" fill="none" stroke="var(--tip-border, #0f766e)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="rp-arr-a" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1.2 1.2 L 6.4 4 L 1.2 6.8" fill="none" stroke="var(--warning-border, #b45309)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="rp-arr-m" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1.4 1.4 L 6.4 4 L 1.4 6.6" fill="none" stroke="var(--muted, #6e7480)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      .divider  { stroke: var(--border, #dcd8ce); stroke-width: 1; stroke-dasharray: 3 3; }
+      .axis     { stroke: var(--border-strong, #cbc6bb); stroke-width: 1; }
+      .circle   { fill: none; stroke: var(--border-strong, #cbc6bb); stroke-width: 1; stroke-dasharray: 3 3; }
+      .dial-bg  { fill: var(--surface, #f4f2ec); fill-opacity: 0.55; stroke: var(--border-strong, #c9c4b8); stroke-width: 1; }
+      .base-ray { stroke: var(--muted-faint, #9aa0ab); stroke-width: 1.25; stroke-dasharray: 4 3; stroke-linecap: round; }
+
+      .vec-q    { stroke: var(--insight-border, #1a4b9c); stroke-width: 2; stroke-linecap: round; }
+      .vec-k    { stroke: var(--tip-border, #0f766e); stroke-width: 2; stroke-linecap: round; }
+      .vec-a    { stroke: var(--warning-border, #b45309); stroke-width: 2; stroke-linecap: round; }
+
+      .arc-q    { fill: none; stroke: var(--insight-border, #1a4b9c); stroke-width: 1.2; stroke-opacity: 0.72; }
+      .arc-k    { fill: none; stroke: var(--tip-border, #0f766e); stroke-width: 1.2; stroke-opacity: 0.78; }
+      .arc-a    { fill: none; stroke: var(--warning-border, #b45309); stroke-width: 1.2; stroke-opacity: 0.78; }
+      .wedge    { fill: var(--insight-bg, rgba(26, 75, 156, 0.11)); stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.35; stroke-width: 1; }
+
+      .cell-q   { fill: var(--insight-bg, rgba(26, 75, 156, 0.10)); stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.55; stroke-width: 1; }
+      .cell-k   { fill: var(--tip-bg, rgba(15, 118, 110, 0.10)); stroke: var(--tip-border, #0f766e); stroke-opacity: 0.55; stroke-width: 1; }
+      .cell-a   { fill: var(--warning-bg, rgba(180, 83, 9, 0.10)); stroke: var(--warning-border, #b45309); stroke-opacity: 0.55; stroke-width: 1; }
+      .edge     { fill: none; stroke: var(--muted, #6e7480); stroke-width: 1.1; }
+
+      .t-title  { font-size: 12px; font-weight: 620; fill: var(--fg, #16181d); }
+      .t-sub    { font-size: 10.5px; fill: var(--muted, #6e7480); }
+      .t-mono   { font-size: 10.5px; font-weight: 560; }
+      .t-cell   { font-size: 10px; font-weight: 560; fill: var(--fg, #16181d); }
+      .t-q      { fill: var(--insight-border, #1a4b9c); }
+      .t-k      { fill: var(--tip-border, #0f766e); }
+      .t-a      { fill: var(--warning-border, #b45309); }
+      .t-dim    { fill: var(--muted, #6e7480); }
+    </style>
+  </defs>
+
+  <!-- Vertical divider -->
+  <line x1="364" y1="18" x2="364" y2="230" class="divider"/>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LEFT PANEL: 2D rotation — absolute angle -> relative angle
+       Origin: (176, 166), radius R = 76
+       ═══════════════════════════════════════════════════════════ -->
+  <text x="176" y="24" text-anchor="middle" class="f-sans t-title">二维旋转：各自按绝对位置旋转，夹角只剩相对距离</text>
+
+  <!-- Axes & reference circle -->
+  <line x1="86" y1="166" x2="268" y2="166" class="axis"/>
+  <line x1="176" y1="74" x2="176" y2="226" class="axis"/>
+  <circle cx="176" cy="166" r="76" class="circle"/>
+
+  <!-- Relative angle wedge between 40 deg (k_n) and 125 deg (q_m), r = 34 -->
+  <path d="M 176 166 L 202.0 144.1 A 34 34 0 0 0 156.5 138.1 Z" class="wedge"/>
+
+  <!-- Rotation arcs -->
+  <!-- n*theta: 0 -> 40 deg, r = 44 -->
+  <path d="M 220 166 A 44 44 0 0 0 209.7 137.7" class="arc-k"/>
+  <!-- m*theta: 0 -> 125 deg, r = 64 -->
+  <path d="M 240 166 A 64 64 0 0 0 139.3 113.6" class="arc-q"/>
+
+  <!-- Baseline unrotated ray (0 deg) -->
+  <line x1="176" y1="166" x2="250" y2="166" class="base-ray"/>
+  <text x="256" y="170" class="f-mono t-mono t-dim">基准</text>
+
+  <!-- Rotated K at position n (40 deg, r = 74) -->
+  <line x1="176" y1="166" x2="232.7" y2="118.4" class="vec-k" marker-end="url(#rp-arr-k)"/>
+  <text x="239" y="114" class="f-mono t-mono t-k">R(nθ) k</text>
+
+  <!-- Rotated Q at position m (125 deg, r = 74) -->
+  <line x1="176" y1="166" x2="133.6" y2="105.4" class="vec-q" marker-end="url(#rp-arr-q)"/>
+  <text x="128" y="101" text-anchor="end" class="f-mono t-mono t-q">R(mθ) q</text>
+
+  <!-- Origin dot -->
+  <circle cx="176" cy="166" r="2.6" fill="var(--fg, #16181d)"/>
+
+  <!-- Angle annotations -->
+  <text x="206" y="156" class="f-mono t-mono t-k">nθ</text>
+  <text x="171" y="96" text-anchor="middle" class="f-mono t-mono t-q">mθ</text>
+  <text x="182" y="127" text-anchor="middle" class="f-mono t-mono t-q">(m−n)θ</text>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RIGHT PANEL: D-dim vector -> D/2 frequency dials
+       ═══════════════════════════════════════════════════════════ -->
+  <text x="564" y="24" text-anchor="middle" class="f-sans t-title">高维推广：将 D 维两两分组，按不同转速独立旋转</text>
+
+  <!-- Vector pair cells at top (y = 48..74) -->
+  <!-- Pair 0 (cx = 442) -->
+  <rect x="410" y="48" width="32" height="26" rx="4" class="cell-q"/>
+  <rect x="442" y="48" width="32" height="26" rx="4" class="cell-q"/>
+  <text x="426" y="65" text-anchor="middle" class="f-mono t-cell">x₀</text>
+  <text x="458" y="65" text-anchor="middle" class="f-mono t-cell">x₁</text>
+
+  <!-- Pair 1 (cx = 554) -->
+  <rect x="522" y="48" width="32" height="26" rx="4" class="cell-k"/>
+  <rect x="554" y="48" width="32" height="26" rx="4" class="cell-k"/>
+  <text x="538" y="65" text-anchor="middle" class="f-mono t-cell">x₂</text>
+  <text x="570" y="65" text-anchor="middle" class="f-mono t-cell">x₃</text>
+
+  <!-- Ellipsis -->
+  <text x="615" y="65" text-anchor="middle" class="f-sans t-sub" style="font-size: 14px;">⋯</text>
+
+  <!-- Pair D/2 - 1 (cx = 684) -->
+  <rect x="644" y="48" width="40" height="26" rx="4" class="cell-a"/>
+  <rect x="684" y="48" width="40" height="26" rx="4" class="cell-a"/>
+  <text x="664" y="65" text-anchor="middle" class="f-mono t-cell">x<tspan dy="2" font-size="7.5">D−2</tspan></text>
+  <text x="704" y="65" text-anchor="middle" class="f-mono t-cell">x<tspan dy="2" font-size="7.5">D−1</tspan></text>
+
+  <!-- Connecting arrows to dials -->
+  <line x1="442" y1="76" x2="442" y2="112" class="edge" marker-end="url(#rp-arr-m)"/>
+  <line x1="554" y1="76" x2="554" y2="112" class="edge" marker-end="url(#rp-arr-m)"/>
+  <line x1="684" y1="76" x2="684" y2="112" class="edge" marker-end="url(#rp-arr-m)"/>
+
+  <!-- Dial 0: Fast (high freq, cx = 442, cy = 152, r = 32) -->
+  <circle cx="442" cy="152" r="32" class="dial-bg"/>
+  <line x1="442" y1="152" x2="472" y2="152" class="base-ray"/>
+  <path d="M 460 152 A 18 18 0 0 0 430.4 138.2" class="arc-q"/>
+  <line x1="442" y1="152" x2="422.7" y2="129.0" class="vec-q" marker-end="url(#rp-arr-q)"/>
+  <circle cx="442" cy="152" r="2.2" fill="var(--fg, #16181d)"/>
+  <text x="442" y="205" text-anchor="middle" class="f-mono t-mono t-q">m·θ₀</text>
+  <text x="442" y="222" text-anchor="middle" class="f-sans t-sub">高频 · 辨近距</text>
+
+  <!-- Dial 1: Medium (cx = 554, cy = 152, r = 32) -->
+  <circle cx="554" cy="152" r="32" class="dial-bg"/>
+  <line x1="554" y1="152" x2="584" y2="152" class="base-ray"/>
+  <path d="M 572 152 A 18 18 0 0 0 565.1 137.8" class="arc-k"/>
+  <line x1="554" y1="152" x2="572.5" y2="128.4" class="vec-k" marker-end="url(#rp-arr-k)"/>
+  <circle cx="554" cy="152" r="2.2" fill="var(--fg, #16181d)"/>
+  <text x="554" y="205" text-anchor="middle" class="f-mono t-mono t-k">m·θ₁</text>
+  <text x="554" y="222" text-anchor="middle" class="f-sans t-sub">中频过渡</text>
+
+  <!-- Ellipsis between dials -->
+  <text x="618" y="156" text-anchor="middle" class="f-sans t-sub" style="font-size: 14px;">⋯</text>
+
+  <!-- Dial D/2-1: Slow (low freq, cx = 684, cy = 152, r = 32) -->
+  <circle cx="684" cy="152" r="32" class="dial-bg"/>
+  <line x1="684" y1="152" x2="714" y2="152" class="base-ray"/>
+  <path d="M 705 152 A 21 21 0 0 0 704.1 145.9" class="arc-a"/>
+  <line x1="684" y1="152" x2="712.8" y2="143.7" class="vec-a" marker-end="url(#rp-arr-a)"/>
+  <circle cx="684" cy="152" r="2.2" fill="var(--fg, #16181d)"/>
+  <text x="684" y="205" text-anchor="middle" class="f-mono t-mono t-a">m·θ<tspan dy="2" font-size="8">D/2−1</tspan></text>
+  <text x="684" y="222" text-anchor="middle" class="f-sans t-sub">低频 · 辨远距</text>
+</svg>
