@@ -62,6 +62,11 @@ function mountWidget(fig) {
     .tile-done { fill: var(--insight-bg, rgba(26, 75, 156, 0.09)); stroke: var(--insight-border, #1a4b9c); stroke-opacity: 0.35; stroke-width: 0.9; transition: all 0.2s ease; }
     .tile-hit  { fill: transparent; cursor: pointer; }
     .tile-hit:hover { fill: var(--tip-bg, rgba(15, 118, 110, 0.07)); }
+    @keyframes fa-tile-pulse {
+      0% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+    .is-pulsing { animation: fa-tile-pulse 0.28s ease-out; }
 
     .t-sec  { font-size: 12px; font-weight: 620; fill: var(--fg, #16181d); }
     .t-lbl  { font-size: 11px; font-weight: 620; fill: var(--fg, #16181d); }
@@ -212,6 +217,7 @@ function mountWidget(fig) {
       hit.addEventListener("click", () => {
         stopPlay();
         stepIdx = r * (N_TILES + 1) + c;
+        freshStart = false;
         renderStep(true);
       });
       gB.appendChild(hit);
@@ -251,9 +257,18 @@ function mountWidget(fig) {
   bar.append(prevBtn, playBtn, nextBtn, resetBtn);
   mount.appendChild(bar);
 
-  // Start at (i=0, j=1) so initial frame looks balanced and clear without distracting auto-motion
-  let stepIdx = 1;
+  // Start cleanly at (i=0, j=0) so playback always animates Q0 × K0ᵀ → S00 first
+  let stepIdx = 0;
+  let freshStart = true;
   let timer = null;
+
+  function pulseActiveTiles() {
+    for (const node of [qTile, kTile, sTile, vTile]) {
+      node.classList.remove("is-pulsing");
+      void node.getBoundingClientRect();
+      node.classList.add("is-pulsing");
+    }
+  }
 
   function syncAlgHighlight(step, active) {
     if (!active || !targetSymbol || !window.markc?.highlight) return;
@@ -332,8 +347,14 @@ function mountWidget(fig) {
       stopPlay();
       return;
     }
-    stepIdx = (stepIdx + 1) % STEPS.length;
-    renderStep(true);
+    if (freshStart) {
+      freshStart = false;
+      renderStep(true);
+      pulseActiveTiles();
+    } else {
+      stepIdx = (stepIdx + 1) % STEPS.length;
+      renderStep(true);
+    }
     timer = setInterval(() => {
       stepIdx = (stepIdx + 1) % STEPS.length;
       renderStep(true);
@@ -344,12 +365,14 @@ function mountWidget(fig) {
 
   prevBtn.addEventListener("click", () => {
     stopPlay();
+    freshStart = false;
     stepIdx = (stepIdx - 1 + STEPS.length) % STEPS.length;
     renderStep(true);
   });
 
   nextBtn.addEventListener("click", () => {
     stopPlay();
+    freshStart = false;
     stepIdx = (stepIdx + 1) % STEPS.length;
     renderStep(true);
   });
@@ -357,7 +380,8 @@ function mountWidget(fig) {
   resetBtn.addEventListener("click", () => {
     stopPlay();
     stepIdx = 0;
-    renderStep(true);
+    freshStart = true;
+    renderStep(false);
   });
 
   renderStep(false);
