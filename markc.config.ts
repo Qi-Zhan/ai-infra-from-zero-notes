@@ -17,12 +17,13 @@ export default {
         "04. 从零开始的 AI Infra：分布式与并行训练.md",
         "05. 从零开始的 AI Infra：高性能推理引擎.md",
         "06. 从零开始的 AI Infra：强化学习后训练系统.md",
+        "07. 从零开始的 AI Infra：Agent 系统.md",
       ],
     },
     {
       title: "Part II · 进阶篇",
       docs: [
-        "07. 从零开始的 AI Infra：MoE 时代.md",
+        "08. 从零开始的 AI Infra：MoE 时代.md",
       ],
     },
   ],
