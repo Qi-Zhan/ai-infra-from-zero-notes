@@ -28,4 +28,7 @@ step,tflops,ms,label,annotate,target,note
 26,149.284,0.793,step26 · Warp 64×64,,step26-28,寄存器涨至 242，驻留 warp 减半导致掉速
 27,173.634,0.682,step27 · K64 双缓冲,,step26-28,K64 + 双缓冲减少 LDGSTS 但出现寄存器 spill
 28,175.054,0.676,step28 · K64 预取 A,,step26-28,在 K64 上双槽预取 A fragment（未超 step25）
-29,208.976,0.566,step29 · 四槽展开,29 四槽展开 209.0 (85.9%),step29,完整 tile 快速路径 + 四槽显式展开，指令数降 42.2%
+29,208.976,0.566,step29 · 四槽展开,29 四槽展开,step29,完整 tile 快速路径 + 四槽显式展开，指令数降 42.2%
+30,231.628,0.511,step30 · 向量化 Epilogue,,step30,寄存器打包 half2 + half sC[128][136] + 16B uint4 写回（94.9% cuBLAS）
+31,235.761,0.502,step31 · 尾部剥离与地址提升,,step31-32,剥离末组 K128 消除主循环分支 + 循环外预计算 shared 基址
+32,240.244,0.493,step32 · L2 CTA Swizzle,32 L2 Swizzle 240.2 (98.4%),step31-32,按 GROUP_M=12 蛇形发射 CTA 提升 L2 复用，达 cuBLAS 98.4%

@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="zero-stages" viewBox="0 0 760 326" role="img" aria-label="ZeRO-0, ZeRO-1, ZeRO-2, and ZeRO-3 (FSDP) per-GPU static memory partitioning with Qwen3-32B N=8 memory values">
+  <defs>
+    <filter id="zs-shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      #zero-stages .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      #zero-stages .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      #zero-stages .grid-line   { stroke: var(--border, #e2ded4); stroke-width: 1; pointer-events: none; }
+      #zero-stages .grid-strong { stroke: var(--border-strong, #c8c3b8); stroke-width: 1.1; pointer-events: none; }
+      #zero-stages .ghost       { fill: var(--surface, #f4f2ec); fill-opacity: 0.55; stroke: var(--border, #ddd8ce); stroke-width: 0.8; stroke-dasharray: 2.5 2.5; pointer-events: none; }
+
+      #zero-stages .bar { cursor: pointer; transition: filter 0.12s ease; }
+      #zero-stages .bar:hover { filter: brightness(0.92) saturate(1.15); }
+      #zero-stages .bar-p { fill: #5b84c4; }
+      #zero-stages .bar-g { fill: #d98a4e; }
+      #zero-stages .bar-o { fill: #4f9a83; }
+
+      #zero-stages .tag { opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+      #zero-stages .tag-bg { fill: var(--surface-elevated, #ffffff); stroke: var(--border-strong, #b8b3a8); stroke-width: 0.9; filter: url(#zs-shadow); }
+      #zero-stages .tag-txt { font-size: 9.5px; font-weight: 650; fill: var(--fg, #16181d); }
+
+      #zero-stages:has(#b00p:hover) #t00p, #zero-stages:has(#b00g:hover) #t00g, #zero-stages:has(#b00o:hover) #t00o,
+      #zero-stages:has(#b01p:hover) #t01p, #zero-stages:has(#b01g:hover) #t01g, #zero-stages:has(#b01o:hover) #t01o,
+      #zero-stages:has(#b02p:hover) #t02p, #zero-stages:has(#b02g:hover) #t02g, #zero-stages:has(#b02o:hover) #t02o,
+      #zero-stages:has(#b10p:hover) #t10p, #zero-stages:has(#b10g:hover) #t10g, #zero-stages:has(#b10o:hover) #t10o,
+      #zero-stages:has(#b11p:hover) #t11p, #zero-stages:has(#b11g:hover) #t11g, #zero-stages:has(#b11o:hover) #t11o,
+      #zero-stages:has(#b12p:hover) #t12p, #zero-stages:has(#b12g:hover) #t12g, #zero-stages:has(#b12o:hover) #t12o,
+      #zero-stages:has(#b20p:hover) #t20p, #zero-stages:has(#b20g:hover) #t20g, #zero-stages:has(#b20o:hover) #t20o,
+      #zero-stages:has(#b21p:hover) #t21p, #zero-stages:has(#b21g:hover) #t21g, #zero-stages:has(#b21o:hover) #t21o,
+      #zero-stages:has(#b22p:hover) #t22p, #zero-stages:has(#b22g:hover) #t22g, #zero-stages:has(#b22o:hover) #t22o,
+      #zero-stages:has(#b30p:hover) #t30p, #zero-stages:has(#b30g:hover) #t30g, #zero-stages:has(#b30o:hover) #t30o,
+      #zero-stages:has(#b31p:hover) #t31p, #zero-stages:has(#b31g:hover) #t31g, #zero-stages:has(#b31o:hover) #t31o,
+      #zero-stages:has(#b32p:hover) #t32p, #zero-stages:has(#b32g:hover) #t32g, #zero-stages:has(#b32o:hover) #t32o { opacity: 1; }
+
+      #zero-stages .t-hdr      { font-size: 11px; font-weight: 640; fill: var(--fg, #16181d); }
+      #zero-stages .t-hdr-sub  { font-size: 9.5px; font-weight: 500; fill: var(--muted, #6e7480); }
+      #zero-stages .t-stage    { font-size: 11.5px; font-weight: 640; fill: var(--fg, #16181d); }
+      #zero-stages .t-sub      { font-size: 9.5px; fill: var(--muted, #6e7480); }
+      #zero-stages .t-dots     { font-size: 12.5px; font-weight: 600; fill: var(--muted, #8a909c); pointer-events: none; }
+      #zero-stages .t-mem      { font-size: 11px; font-weight: 560; fill: var(--fg, #16181d); }
+      #zero-stages .t-val      { font-size: 11.5px; font-weight: 660; fill: var(--fg, #16181d); }
+      #zero-stages .t-val-ok   { font-size: 11.5px; font-weight: 680; fill: var(--tip-border, #0f766e); }
+      #zero-stages .t-ratio    { font-size: 9.5px; fill: var(--muted, #6e7480); }
+      #zero-stages .t-ratio-ok { font-size: 9.5px; font-weight: 560; fill: var(--tip-border, #0f766e); }
+      #zero-stages .t-leg      { font-size: 10.5px; font-weight: 540; fill: var(--fg-secondary, #383d47); }
+    </style>
+  </defs>
+
+  <!-- Column headers -->
+  <text x="184" y="26" text-anchor="middle" class="f-mono t-hdr">GPU<tspan dy="2.5" font-size="8.5">0</tspan></text>
+  <text x="312" y="26" text-anchor="middle" class="f-mono t-hdr">GPU<tspan dy="2.5" font-size="8.5">i</tspan></text>
+  <text x="440" y="26" text-anchor="middle" class="f-mono t-hdr">GPU<tspan dy="2.5" font-size="8.5">N-1</tspan></text>
+  <text x="571" y="26" text-anchor="middle" class="f-sans t-hdr">单卡显存公式</text>
+  <text x="698" y="19" text-anchor="middle" class="f-mono t-hdr">Qwen3-32B</text>
+  <text x="698" y="33" text-anchor="middle" class="f-sans t-hdr-sub">N = 8（单卡）</text>
+
+  <!-- Grid lines -->
+  <line x1="122" y1="6"   x2="122" y2="290" class="grid-strong"/>
+  <line x1="502" y1="6"   x2="502" y2="290" class="grid-strong"/>
+  <line x1="640" y1="6"   x2="640" y2="290" class="grid-strong"/>
+  <line x1="6"   y1="42"  x2="754" y2="42"  class="grid-strong"/>
+  <line x1="6"   y1="104" x2="754" y2="104" class="grid-line"/>
+  <line x1="6"   y1="166" x2="754" y2="166" class="grid-line"/>
+  <line x1="6"   y1="228" x2="754" y2="228" class="grid-line"/>
+  <line x1="6"   y1="290" x2="754" y2="290" class="grid-strong"/>
+
+  <!-- ==================== Row 1: DDP / ZeRO-0 ==================== -->
+  <text x="64" y="69" text-anchor="middle" class="f-sans t-stage">DDP</text>
+  <text x="64" y="85" text-anchor="middle" class="f-mono t-sub">ZeRO-0</text>
+  <text x="248" y="77" text-anchor="middle" class="f-sans t-dots">···</text>
+  <text x="376" y="77" text-anchor="middle" class="f-sans t-dots">···</text>
+  <text x="571" y="77" text-anchor="middle" class="f-mono t-mem">2Φ + 2Φ + 12Φ</text>
+  <text x="698" y="71" text-anchor="middle" class="f-mono t-val">488.2 GiB</text>
+  <text x="698" y="87" text-anchor="middle" class="f-mono t-ratio">1.0×</text>
+
+  <rect id="b00p" x="134" y="51" width="100" height="8"  class="bar bar-p"/>
+  <rect id="b00g" x="134" y="59" width="100" height="8"  class="bar bar-g"/>
+  <rect id="b00o" x="134" y="67" width="100" height="28" class="bar bar-o"/>
+  <rect id="b01p" x="262" y="51" width="100" height="8"  class="bar bar-p"/>
+  <rect id="b01g" x="262" y="59" width="100" height="8"  class="bar bar-g"/>
+  <rect id="b01o" x="262" y="67" width="100" height="28" class="bar bar-o"/>
+  <rect id="b02p" x="390" y="51" width="100" height="8"  class="bar bar-p"/>
+  <rect id="b02g" x="390" y="59" width="100" height="8"  class="bar bar-g"/>
+  <rect id="b02o" x="390" y="67" width="100" height="28" class="bar bar-o"/>
+
+  <!-- ==================== Row 2: ZeRO-1 (Pos) ==================== -->
+  <text x="64" y="131" text-anchor="middle" class="f-mono t-stage">ZeRO-1</text>
+  <text x="64" y="147" text-anchor="middle" class="f-sans t-sub"><tspan class="f-mono">P</tspan><tspan class="f-mono" dy="2" font-size="7.5">os</tspan><tspan dy="-2"> · 切优化器</tspan></text>
+  <text x="248" y="139" text-anchor="middle" class="f-sans t-dots">···</text>
+  <text x="376" y="139" text-anchor="middle" class="f-sans t-dots">···</text>
+  <text x="571" y="139" text-anchor="middle" class="f-mono t-mem">2Φ + 2Φ + 12Φ/N</text>
+  <text x="698" y="133" text-anchor="middle" class="f-mono t-val">167.8 GiB</text>
+  <text x="698" y="149" text-anchor="middle" class="f-mono t-ratio">↓ 2.9×</text>
+
+  <rect x="134" y="113" width="100" height="44" class="ghost"/>
+  <rect x="262" y="113" width="100" height="44" class="ghost"/>
+  <rect x="390" y="113" width="100" height="44" class="ghost"/>
+
+  <rect id="b10p" x="134" y="113" width="100" height="8"  class="bar bar-p"/>
+  <rect id="b10g" x="134" y="121" width="100" height="8"  class="bar bar-g"/>
+  <rect id="b10o" x="134" y="129" width="12"  height="28" class="bar bar-o"/>
+  <rect id="b11p" x="262" y="113" width="100" height="8"  class="bar bar-p"/>
+  <rect id="b11g" x="262" y="121" width="100" height="8"  class="bar bar-g"/>
+  <rect id="b11o" x="306" y="129" width="12"  height="28" class="bar bar-o"/>
+  <rect id="b12p" x="390" y="113" width="100" height="8"  class="bar bar-p"/>
+  <rect id="b12g" x="390" y="121" width="100" height="8"  class="bar bar-g"/>
+  <rect id="b12o" x="478" y="129" width="12"  height="28" class="bar bar-o"/>
+
+  <!-- ==================== Row 3: ZeRO-2 (Pos+g) ==================== -->
+  <text x="64" y="193" text-anchor="middle" class="f-mono t-stage">ZeRO-2</text>
+  <text x="64" y="209" text-anchor="middle" class="f-sans t-sub"><tspan class="f-mono">P</tspan><tspan class="f-mono" dy="2" font-size="7.5">os+g</tspan><tspan dy="-2"> · +切梯度</tspan></text>
+  <text x="248" y="201" text-anchor="middle" class="f-sans t-dots">···</text>
+  <text x="376" y="201" text-anchor="middle" class="f-sans t-dots">···</text>
+  <text x="571" y="201" text-anchor="middle" class="f-mono t-mem">2Φ + 14Φ/N</text>
+  <text x="698" y="195" text-anchor="middle" class="f-mono t-val">114.4 GiB</text>
+  <text x="698" y="211" text-anchor="middle" class="f-mono t-ratio">↓ 4.3×</text>
+
+  <rect x="134" y="175" width="100" height="44" class="ghost"/>
+  <rect x="262" y="175" width="100" height="44" class="ghost"/>
+  <rect x="390" y="175" width="100" height="44" class="ghost"/>
+
+  <rect id="b20p" x="134" y="175" width="100" height="8"  class="bar bar-p"/>
+  <rect id="b20g" x="134" y="183" width="12"  height="8"  class="bar bar-g"/>
+  <rect id="b20o" x="134" y="191" width="12"  height="28" class="bar bar-o"/>
+  <rect id="b21p" x="262" y="175" width="100" height="8"  class="bar bar-p"/>
+  <rect id="b21g" x="306" y="183" width="12"  height="8"  class="bar bar-g"/>
+  <rect id="b21o" x="306" y="191" width="12"  height="28" class="bar bar-o"/>
+  <rect id="b22p" x="390" y="175" width="100" height="8"  class="bar bar-p"/>
+  <rect id="b22g" x="478" y="183" width="12"  height="8"  class="bar bar-g"/>
+  <rect id="b22o" x="478" y="191" width="12"  height="28" class="bar bar-o"/>
+
+  <!-- ==================== Row 4: ZeRO-3 / FSDP (Pos+g+p) ==================== -->
+  <text x="64" y="255" text-anchor="middle" class="f-mono t-stage">ZeRO-3 / FSDP</text>
+  <text x="64" y="271" text-anchor="middle" class="f-sans t-sub"><tspan class="f-mono">P</tspan><tspan class="f-mono" dy="2" font-size="7.5">os+g+p</tspan><tspan dy="-2"> · 全切分</tspan></text>
+  <text x="248" y="263" text-anchor="middle" class="f-sans t-dots">···</text>
+  <text x="376" y="263" text-anchor="middle" class="f-sans t-dots">···</text>
+  <text x="571" y="263" text-anchor="middle" class="f-mono t-mem">16Φ/N</text>
+  <text x="698" y="257" text-anchor="middle" class="f-mono t-val-ok">61.0 GiB</text>
+  <text x="698" y="273" text-anchor="middle" class="f-mono t-ratio-ok">↓ 8.0× (&lt;80G)</text>
+
+  <rect x="134" y="237" width="100" height="44" class="ghost"/>
+  <rect x="262" y="237" width="100" height="44" class="ghost"/>
+  <rect x="390" y="237" width="100" height="44" class="ghost"/>
+
+  <rect id="b30p" x="134" y="237" width="12" height="8"  class="bar bar-p"/>
+  <rect id="b30g" x="134" y="245" width="12" height="8"  class="bar bar-g"/>
+  <rect id="b30o" x="134" y="253" width="12" height="28" class="bar bar-o"/>
+  <rect id="b31p" x="306" y="237" width="12" height="8"  class="bar bar-p"/>
+  <rect id="b31g" x="306" y="245" width="12" height="8"  class="bar bar-g"/>
+  <rect id="b31o" x="306" y="253" width="12" height="28" class="bar bar-o"/>
+  <rect id="b32p" x="478" y="237" width="12" height="8"  class="bar bar-p"/>
+  <rect id="b32g" x="478" y="245" width="12" height="8"  class="bar bar-g"/>
+  <rect id="b32o" x="478" y="253" width="12" height="28" class="bar bar-o"/>
+
+  <!-- ==================== Bottom Legend ==================== -->
+  <rect x="148" y="303" width="12" height="10" rx="2" class="bar-p"/>
+  <text x="166" y="312" class="f-sans t-leg">模型参数 P（2Φ）</text>
+
+  <rect x="308" y="303" width="12" height="10" rx="2" class="bar-g"/>
+  <text x="326" y="312" class="f-sans t-leg">梯度 G（2Φ）</text>
+
+  <rect x="446" y="303" width="12" height="10" rx="2" class="bar-o"/>
+  <text x="464" y="312" class="f-sans t-leg">优化器状态 O（12Φ，FP32 AdamW）</text>
+
+  <!-- ==================== Topmost Hover Tags Layer ==================== -->
+  <g id="tags-layer">
+    <!-- Row 1 -->
+    <g id="t00p" class="tag"><rect x="171" y="47" width="26" height="16" rx="4" class="tag-bg"/><text x="184" y="58.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t00g" class="tag"><rect x="171" y="55" width="26" height="16" rx="4" class="tag-bg"/><text x="184" y="66.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t00o" class="tag"><rect x="168" y="73" width="32" height="16" rx="4" class="tag-bg"/><text x="184" y="84.5" text-anchor="middle" class="f-mono tag-txt">12Φ</text></g>
+    <g id="t01p" class="tag"><rect x="299" y="47" width="26" height="16" rx="4" class="tag-bg"/><text x="312" y="58.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t01g" class="tag"><rect x="299" y="55" width="26" height="16" rx="4" class="tag-bg"/><text x="312" y="66.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t01o" class="tag"><rect x="296" y="73" width="32" height="16" rx="4" class="tag-bg"/><text x="312" y="84.5" text-anchor="middle" class="f-mono tag-txt">12Φ</text></g>
+    <g id="t02p" class="tag"><rect x="427" y="47" width="26" height="16" rx="4" class="tag-bg"/><text x="440" y="58.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t02g" class="tag"><rect x="427" y="55" width="26" height="16" rx="4" class="tag-bg"/><text x="440" y="66.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t02o" class="tag"><rect x="424" y="73" width="32" height="16" rx="4" class="tag-bg"/><text x="440" y="84.5" text-anchor="middle" class="f-mono tag-txt">12Φ</text></g>
+
+    <!-- Row 2 -->
+    <g id="t10p" class="tag"><rect x="171" y="109" width="26" height="16" rx="4" class="tag-bg"/><text x="184" y="120.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t10g" class="tag"><rect x="171" y="117" width="26" height="16" rx="4" class="tag-bg"/><text x="184" y="128.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t10o" class="tag"><rect x="150" y="135" width="44" height="16" rx="4" class="tag-bg"/><text x="172" y="146.5" text-anchor="middle" class="f-mono tag-txt">12Φ/N</text></g>
+    <g id="t11p" class="tag"><rect x="299" y="109" width="26" height="16" rx="4" class="tag-bg"/><text x="312" y="120.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t11g" class="tag"><rect x="299" y="117" width="26" height="16" rx="4" class="tag-bg"/><text x="312" y="128.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t11o" class="tag"><rect x="321" y="135" width="44" height="16" rx="4" class="tag-bg"/><text x="343" y="146.5" text-anchor="middle" class="f-mono tag-txt">12Φ/N</text></g>
+    <g id="t12p" class="tag"><rect x="427" y="109" width="26" height="16" rx="4" class="tag-bg"/><text x="440" y="120.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t12g" class="tag"><rect x="427" y="117" width="26" height="16" rx="4" class="tag-bg"/><text x="440" y="128.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t12o" class="tag"><rect x="430" y="135" width="44" height="16" rx="4" class="tag-bg"/><text x="452" y="146.5" text-anchor="middle" class="f-mono tag-txt">12Φ/N</text></g>
+
+    <!-- Row 3 -->
+    <g id="t20p" class="tag"><rect x="171" y="171" width="26" height="16" rx="4" class="tag-bg"/><text x="184" y="182.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t20g" class="tag"><rect x="150" y="179" width="38" height="16" rx="4" class="tag-bg"/><text x="169" y="190.5" text-anchor="middle" class="f-mono tag-txt">2Φ/N</text></g>
+    <g id="t20o" class="tag"><rect x="150" y="197" width="44" height="16" rx="4" class="tag-bg"/><text x="172" y="208.5" text-anchor="middle" class="f-mono tag-txt">12Φ/N</text></g>
+    <g id="t21p" class="tag"><rect x="299" y="171" width="26" height="16" rx="4" class="tag-bg"/><text x="312" y="182.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t21g" class="tag"><rect x="321" y="179" width="38" height="16" rx="4" class="tag-bg"/><text x="340" y="190.5" text-anchor="middle" class="f-mono tag-txt">2Φ/N</text></g>
+    <g id="t21o" class="tag"><rect x="321" y="197" width="44" height="16" rx="4" class="tag-bg"/><text x="343" y="208.5" text-anchor="middle" class="f-mono tag-txt">12Φ/N</text></g>
+    <g id="t22p" class="tag"><rect x="427" y="171" width="26" height="16" rx="4" class="tag-bg"/><text x="440" y="182.5" text-anchor="middle" class="f-mono tag-txt">2Φ</text></g>
+    <g id="t22g" class="tag"><rect x="436" y="179" width="38" height="16" rx="4" class="tag-bg"/><text x="455" y="190.5" text-anchor="middle" class="f-mono tag-txt">2Φ/N</text></g>
+    <g id="t22o" class="tag"><rect x="430" y="197" width="44" height="16" rx="4" class="tag-bg"/><text x="452" y="208.5" text-anchor="middle" class="f-mono tag-txt">12Φ/N</text></g>
+
+    <!-- Row 4 -->
+    <g id="t30p" class="tag"><rect x="150" y="233" width="38" height="16" rx="4" class="tag-bg"/><text x="169" y="244.5" text-anchor="middle" class="f-mono tag-txt">2Φ/N</text></g>
+    <g id="t30g" class="tag"><rect x="150" y="241" width="38" height="16" rx="4" class="tag-bg"/><text x="169" y="252.5" text-anchor="middle" class="f-mono tag-txt">2Φ/N</text></g>
+    <g id="t30o" class="tag"><rect x="150" y="259" width="44" height="16" rx="4" class="tag-bg"/><text x="172" y="270.5" text-anchor="middle" class="f-mono tag-txt">12Φ/N</text></g>
+    <g id="t31p" class="tag"><rect x="321" y="233" width="38" height="16" rx="4" class="tag-bg"/><text x="340" y="244.5" text-anchor="middle" class="f-mono tag-txt">2Φ/N</text></g>
+    <g id="t31g" class="tag"><rect x="321" y="241" width="38" height="16" rx="4" class="tag-bg"/><text x="340" y="252.5" text-anchor="middle" class="f-mono tag-txt">2Φ/N</text></g>
+    <g id="t31o" class="tag"><rect x="321" y="259" width="44" height="16" rx="4" class="tag-bg"/><text x="343" y="270.5" text-anchor="middle" class="f-mono tag-txt">12Φ/N</text></g>
+    <g id="t32p" class="tag"><rect x="436" y="233" width="38" height="16" rx="4" class="tag-bg"/><text x="455" y="244.5" text-anchor="middle" class="f-mono tag-txt">2Φ/N</text></g>
+    <g id="t32g" class="tag"><rect x="436" y="241" width="38" height="16" rx="4" class="tag-bg"/><text x="455" y="252.5" text-anchor="middle" class="f-mono tag-txt">2Φ/N</text></g>
+    <g id="t32o" class="tag"><rect x="430" y="259" width="44" height="16" rx="4" class="tag-bg"/><text x="452" y="270.5" text-anchor="middle" class="f-mono tag-txt">12Φ/N</text></g>
+  </g>
+</svg>
