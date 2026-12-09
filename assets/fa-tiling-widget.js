@@ -1,5 +1,5 @@
 /**
- * Interactive FlashAttention Tiling Animation (No Row Reduction / Elementwise ψ).
+ * Interactive FlashAttention Tiling Animation (without Softmax).
  * Mounts onto `<figure data-markc-widget="assets/fa-tiling-widget.js">`.
  *
  * - Top row (a): static tall-and-skinny Q (S×D) × Kᵀ (D×S) exploding into S×S in HBM.
@@ -126,7 +126,7 @@ function mountWidget(fig) {
     el(
       "text",
       { x: 20, y: 220, class: "f-sans t-sec" },
-      "(b) 保留逐元素非线性 ψ（去掉行归约）：按块累加 Oᵢ = Σⱼ ψ(Qᵢ Kⱼᵀ) Vⱼ，全程不落盘 S × S",
+      "(b) 不考虑 Softmax 时：按块累加 Oᵢ = Σⱼ (Qᵢ Kⱼᵀ) Vⱼ",
     ),
   );
 

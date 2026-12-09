@@ -82,7 +82,7 @@
   <!-- ═══════════════════════════════════════════════════════════
        ROW 2 · 无 Softmax 分块（Trivial Tiling）：仅在片上 SRAM 产生 Br × Bc
        ═══════════════════════════════════════════════════════════ -->
-  <text x="20" y="220" class="f-sans t-sec">(b) 保留逐元素非线性 ψ（去掉行归约）：按块累加 Oᵢ = Σⱼ ψ(Qᵢ Kⱼᵀ) Vⱼ，全程不落盘 S × S</text>
+  <text x="20" y="220" class="f-sans t-sec">(b) 不考虑 Softmax 时：按块累加 Oᵢ = Σⱼ (Qᵢ Kⱼᵀ) Vⱼ</text>
 
   <g transform="translate(24, 238)">
     <!-- Q [S, D] with Q_i slice at y = 26..48 (Br = 22) -->
