@@ -24,6 +24,7 @@ export default {
       title: "Part II · 进阶篇",
       docs: [
         "08. 从零开始的 AI Infra：MoE 时代.md",
+        "09. 从零开始的 AI Infra：现代大模型架构.md",
       ],
     },
   ],

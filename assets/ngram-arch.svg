@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ngram-arch" viewBox="-12 0 688 286" role="group" aria-label="Qwen4 Layer 2 N-gram Embedding and Context-Aware Gated Injection">
+  <defs>
+    <marker id="ng-arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse">
+      <path d="M 1.5 1.8 L 8.2 5 L 1.5 8.2 L 3.3 5 Z" fill="var(--fg, #1f2328)"/>
+    </marker>
+    <style>
+      #ngram-arch .f-sans  { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif); }
+      #ngram-arch .f-math  { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-style: italic; }
+      #ngram-arch .t-lbl   { font-size: 11.5px; font-weight: 520; fill: var(--fg, #181a1f); }
+      #ngram-arch .t-sm    { font-size: 9.8px; font-weight: 520; fill: var(--fg, #181a1f); }
+      #ngram-arch .t-note  { font-size: 10.2px; font-weight: 500; fill: var(--muted, #57606a); }
+      #ngram-arch .t-var   { font-size: 13.5px; font-weight: 500; fill: var(--fg, #181a1f); }
+
+      #ngram-arch .wire    { fill: none; stroke: var(--fg, #1f2328); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+      #ngram-arch .wire-d  { fill: none; stroke: var(--muted, #76808d); stroke-width: 1.1; stroke-dasharray: 4 3; stroke-linecap: round; }
+      #ngram-arch .panel   { fill: var(--surface, #f7f6f2); stroke: var(--muted, #8c939d); stroke-width: 1; stroke-dasharray: 4 3; }
+
+      #ngram-arch .sh-tab  { fill: #ebe2f6; stroke: #6a4c93; stroke-width: 1.1; }
+      #ngram-arch .sh-lin  { fill: #e3e7f3; stroke: #2b303a; stroke-width: 1.05; stroke-linejoin: round; }
+      #ngram-arch .sh-norm { fill: #fbe8c8; stroke: #2b303a; stroke-width: 1.05; }
+      #ngram-arch .sh-conv { fill: #f9e3e5; stroke: #2b303a; stroke-width: 1.05; }
+      #ngram-arch .sh-silu { fill: #ebe2f6; stroke: #7c51a8; stroke-width: 1.05; }
+      #ngram-arch .sh-sig  { fill: #f9e3b4; stroke: #b88324; stroke-width: 1.1; }
+      #ngram-arch .sh-core { fill: #dceee0; stroke: #2b303a; stroke-width: 1.05; }
+      #ngram-arch .sh-dot  { fill: var(--surface-elevated, #ffffff); stroke: #2b303a; stroke-width: 1.15; }
+    </style>
+  </defs>
+
+  <!-- Left Enclosure: Offloadable Static Lookup (CPU RAM / SSD) -->
+  <rect x="8" y="22" width="188" height="244" rx="6" class="panel"/>
+  <text x="102" y="40" text-anchor="middle" class="f-sans t-note">可卸载至 CPU RAM / SSD</text>
+
+  <!-- Right Enclosure: On-GPU Context-Aware Gating + Dilated Conv (Layer 2) -->
+  <rect x="212" y="22" width="406" height="244" rx="6" class="panel"/>
+  <text x="415" y="40" text-anchor="middle" class="f-sans t-note">Layer 2 片上上下文门控与注入</text>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       LEFT: Input Tokens -> 2/3-gram Hash -> Multi-Head Table
+       ════════════════════════════════════════════════════════════════ -->
+  <rect x="34" y="224" width="136" height="28" rx="5" class="sh-dot"/>
+  <text x="102" y="242" text-anchor="middle" class="f-sans t-lbl">Input Tokens</text>
+
+  <line x1="102" y1="224" x2="102" y2="201" class="wire" marker-end="url(#ng-arr)"/>
+
+  <rect x="34" y="169" width="136" height="28" rx="5" class="sh-core"/>
+  <text x="102" y="187" text-anchor="middle" class="f-sans t-lbl">2/3-gram Hash</text>
+
+  <line x1="102" y1="169" x2="102" y2="144" class="wire" marker-end="url(#ng-arr)"/>
+
+  <!-- Stacked N-gram Embedding Table -->
+  <rect x="34" y="96" width="142" height="38" rx="6" class="sh-tab" opacity="0.65"/>
+  <rect x="28" y="102" width="142" height="38" rx="6" class="sh-tab"/>
+  <text x="99" y="119" text-anchor="middle" class="f-sans t-lbl">N-gram Table</text>
+  <text x="99" y="132" text-anchor="middle" class="f-sans t-note">16 哈希头查表</text>
+
+  <!-- Async PCIe prefetch arrow bridging Left -> Right -->
+  <line x1="170" y1="121" x2="232" y2="121" class="wire" marker-end="url(#ng-arr)"/>
+  <text x="204" y="112" text-anchor="middle" class="f-math t-var">e</text>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       RIGHT: Key/Value projections -> Context Gate -> Dilated Conv -> +
+       ════════════════════════════════════════════════════════════════ -->
+  <!-- Split e into Value (top) and Key (bottom) -->
+  <path d="M 234 121 L 234 78 L 246 78" class="wire" marker-end="url(#ng-arr)"/>
+  <path d="M 234 121 L 234 156 L 246 156" class="wire" marker-end="url(#ng-arr)"/>
+
+  <!-- Value Linear -->
+  <polygon points="250,64 316,64 310,92 256,92" class="sh-lin"/>
+  <text x="283" y="82" text-anchor="middle" class="f-sans t-lbl">Linear</text>
+  <text x="328" y="71" text-anchor="middle" class="f-math t-var">v</text>
+
+  <!-- Key Linear -> RMSNorm -->
+  <polygon points="250,142 316,142 310,170 256,170" class="sh-lin"/>
+  <text x="283" y="160" text-anchor="middle" class="f-sans t-lbl">Linear</text>
+
+  <line x1="313" y1="156" x2="334" y2="156" class="wire" marker-end="url(#ng-arr)"/>
+
+  <rect x="338" y="144" width="66" height="24" rx="4" class="sh-norm"/>
+  <text x="371" y="160" text-anchor="middle" class="f-sans t-sm">RMSNorm</text>
+  <text x="414" y="149" text-anchor="middle" class="f-math t-var">k</text>
+
+  <!-- Bottom: Expanded Residual R (from Layer 1) -> RMSNorm -> Query -->
+  <rect x="234" y="224" width="144" height="28" rx="5" class="sh-dot"/>
+  <text x="306" y="242" text-anchor="middle" class="f-sans t-lbl">Expanded Residual</text>
+
+  <!-- Residual query tap into RMSNorm -->
+  <path d="M 371 224 L 371 214" class="wire" marker-end="url(#ng-arr)"/>
+  <rect x="338" y="186" width="66" height="24" rx="4" class="sh-norm"/>
+  <text x="371" y="202" text-anchor="middle" class="f-sans t-sm">RMSNorm</text>
+  <text x="414" y="196" text-anchor="middle" class="f-math t-var">q</text>
+
+  <!-- Dot-product + signed-sqrt + Sigmoid Gate -->
+  <path d="M 404 156 L 424 156 L 424 176 L 434 176" class="wire"/>
+  <path d="M 404 198 L 424 198 L 424 176" class="wire"/>
+
+  <rect x="434" y="162" width="60" height="28" rx="14" class="sh-sig"/>
+  <text x="464" y="180" text-anchor="middle" class="f-sans t-sm">σ(√⟨q,k⟩)</text>
+
+  <!-- Gate line up to ⊗ -->
+  <line x1="464" y1="162" x2="464" y2="87" class="wire" marker-end="url(#ng-arr)"/>
+
+  <!-- Value line into ⊗ -->
+  <line x1="313" y1="78" x2="455" y2="78" class="wire" marker-end="url(#ng-arr)"/>
+
+  <!-- ⊗ multiply -->
+  <circle cx="464" cy="78" r="7" class="sh-dot"/>
+  <line x1="459.3" y1="73.3" x2="468.7" y2="82.7" class="wire"/>
+  <line x1="468.7" y1="73.3" x2="459.3" y2="82.7" class="wire"/>
+
+  <!-- Post-gate Dilated Conv1d + SiLU + skip residual -->
+  <line x1="471" y1="78" x2="508" y2="78" class="wire" marker-end="url(#ng-arr)"/>
+  <!-- Skip connection around Dilated Conv -->
+  <path d="M 490 78 L 490 54 L 598 54 L 598 109" class="wire" marker-end="url(#ng-arr)"/>
+
+  <rect x="512" y="64" width="68" height="28" rx="4" class="sh-conv"/>
+  <text x="546" y="76" text-anchor="middle" class="f-sans t-sm">Dilated</text>
+  <text x="546" y="87.5" text-anchor="middle" class="f-sans t-sm">Conv</text>
+
+  <line x1="546" y1="92" x2="546" y2="105" class="wire"/>
+  <ellipse cx="546" cy="118" rx="26" ry="10.5" class="sh-silu"/>
+  <text x="546" y="121.5" text-anchor="middle" class="f-sans t-sm">SiLU</text>
+
+  <line x1="572" y1="118" x2="589" y2="118" class="wire" marker-end="url(#ng-arr)"/>
+
+  <!-- + (conv residual) -->
+  <circle cx="598" cy="118" r="7" class="sh-dot"/>
+  <line x1="598" y1="113.5" x2="598" y2="122.5" class="wire"/>
+  <line x1="593.5" y1="118" x2="602.5" y2="118" class="wire"/>
+
+  <!-- Final residual add back into Expanded Residual -->
+  <line x1="598" y1="125" x2="598" y2="229" class="wire" marker-end="url(#ng-arr)"/>
+  <line x1="378" y1="238" x2="589" y2="238" class="wire" marker-end="url(#ng-arr)"/>
+
+  <circle cx="598" cy="238" r="7" class="sh-dot"/>
+  <line x1="598" y1="233.5" x2="598" y2="242.5" class="wire"/>
+  <line x1="593.5" y1="238" x2="602.5" y2="238" class="wire"/>
+
+  <!-- Output arrow to Layer 2 -->
+  <line x1="605" y1="238" x2="660" y2="238" class="wire" marker-end="url(#ng-arr)"/>
+  <text x="625" y="228" text-anchor="start" class="f-sans t-note">至 Layer 2</text>
+</svg>

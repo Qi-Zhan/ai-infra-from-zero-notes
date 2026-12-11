@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="mtp-arch" viewBox="-10 0 700 264" role="group" aria-label="Causal Multi-Token Prediction (MTP) Module Architecture">
+  <defs>
+    <marker id="mtp-arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto-start-reverse">
+      <path d="M 1.5 1.8 L 8.2 5 L 1.5 8.2 L 3.3 5 Z" fill="var(--fg, #1f2328)"/>
+    </marker>
+    <style>
+      #mtp-arch .f-sans  { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif); }
+      #mtp-arch .f-math  { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-style: italic; }
+      #mtp-arch .t-lbl   { font-size: 11.5px; font-weight: 520; fill: var(--fg, #181a1f); }
+      #mtp-arch .t-sm    { font-size: 9.8px; font-weight: 520; fill: var(--fg, #181a1f); }
+      #mtp-arch .t-note  { font-size: 10.2px; font-weight: 500; fill: var(--muted, #57606a); }
+      #mtp-arch .t-var   { font-size: 13.5px; font-weight: 500; fill: var(--fg, #181a1f); }
+
+      #mtp-arch .wire    { fill: none; stroke: var(--fg, #1f2328); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+      #mtp-arch .wire-d  { fill: none; stroke: var(--muted, #76808d); stroke-width: 1.15; stroke-dasharray: 4 3; stroke-linecap: round; }
+      #mtp-arch .panel   { fill: var(--surface, #f7f6f2); stroke: var(--muted, #8c939d); stroke-width: 1; stroke-dasharray: 4 3; }
+
+      #mtp-arch .sh-emb  { fill: #ebe2f6; stroke: #6a4c93; stroke-width: 1.05; }
+      #mtp-arch .sh-trnk { fill: #dceee0; stroke: #2b303a; stroke-width: 1.1; }
+      #mtp-arch .sh-head { fill: #fbe8c8; stroke: #2b303a; stroke-width: 1.05; }
+      #mtp-arch .sh-norm { fill: #fbe8c8; stroke: #2b303a; stroke-width: 1.0; }
+      #mtp-arch .sh-lin  { fill: #e3e7f3; stroke: #2b303a; stroke-width: 1.05; stroke-linejoin: round; }
+      #mtp-arch .sh-blk  { fill: #d4e8fb; stroke: #2b303a; stroke-width: 1.1; }
+      #mtp-arch .sh-dot  { fill: var(--surface-elevated, #ffffff); stroke: #2b303a; stroke-width: 1.1; }
+    </style>
+  </defs>
+
+  <!-- Left Enclosure: Main Model -->
+  <rect x="8" y="20" width="212" height="226" rx="6" class="panel"/>
+  <text x="20" y="38" text-anchor="start" class="f-sans t-note">主干模型</text>
+
+  <!-- Right Enclosure: Chained MTP Module -->
+  <rect x="242" y="20" width="380" height="226" rx="6" class="panel"/>
+  <text x="256" y="38" text-anchor="start" class="f-sans t-note">MTP Module（轻量因果预测头）</text>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       LEFT: Main Model (bottom-to-top)
+       ════════════════════════════════════════════════════════════════ -->
+  <rect x="52" y="206" width="124" height="26" rx="5" class="sh-dot"/>
+  <text x="114" y="223" text-anchor="middle" class="f-sans t-lbl">Token <tspan class="f-math">x</tspan><tspan dy="2" font-size="8.5">t</tspan></text>
+
+  <line x1="114" y1="206" x2="114" y2="188" class="wire" marker-end="url(#mtp-arr)"/>
+
+  <rect x="44" y="160" width="140" height="24" rx="4" class="sh-emb"/>
+  <text x="114" y="176" text-anchor="middle" class="f-sans t-sm">Shared Embedding</text>
+
+  <line x1="114" y1="160" x2="114" y2="142" class="wire" marker-end="url(#mtp-arr)"/>
+
+  <rect x="34" y="106" width="160" height="32" rx="6" class="sh-trnk"/>
+  <text x="114" y="126" text-anchor="middle" class="f-sans t-lbl">Main Trunk (40 Layers)</text>
+
+  <line x1="114" y1="106" x2="114" y2="85" class="wire" marker-end="url(#mtp-arr)"/>
+  <text x="102" y="99" text-anchor="end" class="f-math t-var">h<tspan dy="2" font-size="9">t</tspan></text>
+
+  <rect x="44" y="57" width="140" height="24" rx="4" class="sh-head"/>
+  <text x="114" y="73" text-anchor="middle" class="f-sans t-sm">Shared LM Head</text>
+
+  <line x1="114" y1="57" x2="114" y2="10" class="wire" marker-end="url(#mtp-arr)"/>
+  <text x="124" y="16" class="f-sans t-note">预测 t+1</text>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       BRIDGE: h_t flows horizontally into MTP Module
+       ════════════════════════════════════════════════════════════════ -->
+  <path d="M 114 96 L 266 96" class="wire" marker-end="url(#mtp-arr)"/>
+  <text x="230" y="88" text-anchor="middle" class="f-math t-var">h<tspan dy="2" font-size="9">t</tspan></text>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       RIGHT: MTP Module (h_t + Embed(x_{t+1}) -> Concat -> Linear -> Block -> LM Head)
+       ════════════════════════════════════════════════════════════════ -->
+  <!-- Top input: RMSNorm(h_t) -->
+  <rect x="270" y="84" width="70" height="24" rx="4" class="sh-norm"/>
+  <text x="305" y="100" text-anchor="middle" class="f-sans t-sm">RMSNorm</text>
+
+  <!-- Bottom input: Token x_{t+1} -> Shared Embedding -> RMSNorm -->
+  <rect x="256" y="206" width="98" height="26" rx="5" class="sh-dot"/>
+  <text x="305" y="223" text-anchor="middle" class="f-sans t-lbl">Token <tspan class="f-math">x</tspan><tspan dy="2" font-size="8.5">t+1</tspan></text>
+
+  <line x1="305" y1="206" x2="305" y2="188" class="wire" marker-end="url(#mtp-arr)"/>
+
+  <rect x="250" y="160" width="110" height="24" rx="4" class="sh-emb"/>
+  <text x="305" y="176" text-anchor="middle" class="f-sans t-sm">Shared Emb</text>
+
+  <line x1="305" y1="160" x2="305" y2="146" class="wire" marker-end="url(#mtp-arr)"/>
+
+  <rect x="270" y="120" width="70" height="24" rx="4" class="sh-norm"/>
+  <text x="305" y="136" text-anchor="middle" class="f-sans t-sm">RMSNorm</text>
+
+  <!-- Merge (Concat) -> Linear (2H -> H) -->
+  <path d="M 340 96 L 358 96 L 358 114 L 372 114" class="wire" marker-end="url(#mtp-arr)"/>
+  <path d="M 340 132 L 358 132 L 358 114" class="wire"/>
+  <text x="358" y="88" text-anchor="middle" class="f-sans t-note">Concat</text>
+
+  <polygon points="376,94 434,101 434,127 376,134" class="sh-lin"/>
+  <text x="404" y="118" text-anchor="middle" class="f-sans t-sm">Linear</text>
+
+  <line x1="434" y1="114" x2="454" y2="114" class="wire" marker-end="url(#mtp-arr)"/>
+
+  <!-- Lightweight Transformer Block (1x QSA + MLP) -->
+  <rect x="458" y="96" width="144" height="36" rx="6" class="sh-blk"/>
+  <text x="530" y="113" text-anchor="middle" class="f-sans t-lbl">Transformer Block</text>
+  <text x="530" y="125.5" text-anchor="middle" class="f-sans t-note">1× QSA + MLP</text>
+
+  <!-- Up to Shared LM Head -> Predict t+2 -->
+  <line x1="530" y1="96" x2="530" y2="84" class="wire" marker-end="url(#mtp-arr)"/>
+
+  <rect x="460" y="57" width="140" height="24" rx="4" class="sh-head"/>
+  <text x="530" y="73" text-anchor="middle" class="f-sans t-sm">Shared LM Head</text>
+
+  <line x1="530" y1="57" x2="530" y2="10" class="wire" marker-end="url(#mtp-arr)"/>
+  <text x="540" y="16" class="f-sans t-note">预测 t+2</text>
+
+  <!-- Chained continuation arrow to next MTP Module -->
+  <path d="M 602 114 L 668 114" class="wire-d" marker-end="url(#mtp-arr)"/>
+  <text x="655" y="104" text-anchor="middle" class="f-sans t-note">···</text>
+  <text x="655" y="128" text-anchor="middle" class="f-sans t-note">预测 t+3</text>
+</svg>
