@@ -100,17 +100,22 @@
   <text x="380" y="171" class="f-math t-var">β</text>
 
   <!-- ════════════════════════════════════════════════════════════════
-       Branch 4: Output Gate (Linear -> SiLU -> right wire into ⊗)
+       Branch 4: Output Gate (Linear -> Sigmoid -> right wire into ⊗)
        ════════════════════════════════════════════════════════════════ -->
   <path d="M 454 270 L 454 78 Q 454 72 448 72 L 249 72" class="wire"/>
 
   <polygon points="409,270 499,270 491,296 417,296" class="sh-lin"/>
   <text x="454" y="287" text-anchor="middle" class="f-sans t-lbl">Linear</text>
 
-  <ellipse cx="454" cy="216" rx="28" ry="10.5" class="sh-silu"/>
-  <text x="454" y="219.5" text-anchor="middle" class="f-sans t-sm">SiLU</text>
+  <ellipse cx="454" cy="216" rx="22" ry="10.5" class="sh-gate"/>
+  <text x="454" y="220.5" text-anchor="middle" class="f-math t-var">σ</text>
 
   <text x="382" y="64" text-anchor="middle" class="f-sans t-note">Output Gate</text>
+
+  <!-- Legend for sigma -->
+  <circle cx="496" cy="40" r="8.5" class="sh-gate"/>
+  <text x="496" y="44" text-anchor="middle" class="f-math t-sm">σ</text>
+  <text x="511" y="44" class="f-sans t-note">Sigmoid</text>
 
   <!-- ════════════════════════════════════════════════════════════════
        Core Bar: Gated Delta Rule -> RMSNorm -> ⊗ -> Linear -> Output
