@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="megatron-tp-diagram" viewBox="0 0 760 612" role="img" aria-label="Megatron-LM Figure 3: Tensor Parallelism for (a) MLP and (b) Self-Attention across 2 GPUs with conjugate operators f and g">
+  <defs>
+    <marker id="tp-arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1.4 1.4 L 6.4 4 L 1.4 6.6" fill="none" stroke="var(--fg-secondary, #4b5563)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      #megatron-tp-diagram .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      #megatron-tp-diagram .f-math { font-family: "Times New Roman", "STIX Two Math", Georgia, serif; }
+
+      #megatron-tp-diagram .enc    { fill: var(--surface, #f4f2ec); fill-opacity: 0.72; stroke: var(--border-strong, #c5c0b4); stroke-width: 1.05; stroke-dasharray: 4.5 3; }
+      #megatron-tp-diagram .cap    { font-size: 13px; font-weight: 640; fill: var(--fg, #16181d); }
+      #megatron-tp-diagram .eq     { font-size: 12.5px; fill: var(--fg, #16181d); }
+      #megatron-tp-diagram .eq-s   { font-size: 11px; fill: var(--fg-secondary, #2c3038); }
+      #megatron-tp-diagram .brk    { fill: none; stroke: var(--fg-secondary, #2c3038); stroke-width: 1.05; stroke-linecap: square; }
+
+      #megatron-tp-diagram .b-in   { fill: rgba(217, 155, 58, 0.22); stroke: rgba(180, 118, 28, 0.62); stroke-width: 1; }
+      #megatron-tp-diagram .b-comm { fill: rgba(26, 75, 156, 0.16); stroke: rgba(26, 75, 156, 0.72); stroke-width: 1.1; }
+      #megatron-tp-diagram .b-mm   { fill: rgba(32, 134, 152, 0.16); stroke: rgba(24, 110, 126, 0.62); stroke-width: 1; }
+      #megatron-tp-diagram .b-act  { fill: rgba(176, 86, 112, 0.14); stroke: rgba(154, 68, 94, 0.56); stroke-width: 1; }
+      #megatron-tp-diagram .b-out  { fill: rgba(46, 138, 92, 0.17); stroke: rgba(34, 114, 74, 0.62); stroke-width: 1; }
+      #megatron-tp-diagram .b-mul  { fill: rgba(217, 155, 58, 0.2); stroke: rgba(180, 118, 28, 0.72); stroke-width: 1; }
+
+      #megatron-tp-diagram .t-lbl  { font-size: 11.5px; font-weight: 560; fill: var(--fg, #16181d); }
+      #megatron-tp-diagram .t-sm   { font-size: 10px; font-weight: 550; fill: var(--fg, #16181d); }
+      #megatron-tp-diagram .t-comm { font-size: 13px; font-weight: 660; font-style: italic; fill: var(--insight-border, #1a4b9c); }
+
+      #megatron-tp-diagram .edge   { fill: none; stroke: var(--fg-secondary, #4b5563); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- ==================== (a) MLP (centered: x = 44..716) ==================== -->
+  <g transform="translate(42, 0)">
+    <!-- Left enclosure: x=10..342 (w=332, cx=176) -->
+    <rect x="10" y="8" width="332" height="238" rx="26" class="enc"/>
+    <text x="176" y="31" text-anchor="middle" class="f-math eq">
+      <tspan font-style="italic">Y</tspan> = GeLU(<tspan font-style="italic">X A</tspan>)
+    </text>
+
+    <!-- Right enclosure: x=362..666 (w=304, cx=514) -->
+    <rect x="362" y="8" width="304" height="238" rx="26" class="enc"/>
+    <text x="514" y="31" text-anchor="middle" class="f-math eq">
+      <tspan font-style="italic">Z</tspan> = Dropout(<tspan font-style="italic">Y B</tspan>)
+    </text>
+
+    <!-- Input X -->
+    <rect x="28" y="96" width="26" height="62" rx="3.5" class="b-in"/>
+    <text x="41" y="131" text-anchor="middle" class="f-math t-lbl" font-style="italic">X</text>
+    <line x1="54" y1="127" x2="68" y2="127" class="edge" marker-end="url(#tp-arr)"/>
+
+    <!-- Conjugate operator f -->
+    <g>
+      <rect x="70" y="54" width="26" height="146" rx="4.5" class="b-comm"/>
+      <text x="83" y="131" text-anchor="middle" class="f-math t-comm">f</text>
+    </g>
+
+    <!-- Branch 1 (top, y=90) -->
+    <line x1="96" y1="90" x2="112" y2="90" class="edge" marker-end="url(#tp-arr)"/>
+    <rect x="114" y="65" width="26" height="50" rx="3.5" class="b-in"/>
+    <text x="127" y="94" text-anchor="middle" class="f-math t-lbl" font-style="italic">X</text>
+    <line x1="140" y1="90" x2="156" y2="90" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <rect x="158" y="67" width="66" height="46" rx="4" class="b-mm"/>
+      <text x="191" y="94" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">X A</tspan><tspan dy="2.5" font-size="8.5">1</tspan></text>
+    </g>
+    <line x1="224" y1="90" x2="240" y2="90" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <rect x="242" y="62" width="28" height="56" rx="6" class="b-act"/>
+      <text x="256" y="90" text-anchor="middle" dominant-baseline="central" transform="rotate(90 256 90)" class="f-sans t-sm">GeLU</text>
+    </g>
+    <line x1="270" y1="90" x2="286" y2="90" class="edge" marker-end="url(#tp-arr)"/>
+
+    <rect x="288" y="66" width="32" height="48" rx="3.5" class="b-out"/>
+    <text x="304" y="94" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Y</tspan><tspan dy="2.5" font-size="8.5">1</tspan></text>
+
+    <!-- Cross-boundary edge 1 -->
+    <line x1="320" y1="90" x2="378" y2="90" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <rect x="380" y="67" width="66" height="46" rx="4" class="b-mm"/>
+      <text x="413" y="94" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Y</tspan><tspan dy="2.5" font-size="8.5">1</tspan><tspan dy="-2.5" font-style="italic"> B</tspan><tspan dy="2.5" font-size="8.5">1</tspan></text>
+    </g>
+    <line x1="446" y1="90" x2="462" y2="90" class="edge" marker-end="url(#tp-arr)"/>
+
+    <rect x="464" y="66" width="32" height="48" rx="3.5" class="b-out"/>
+    <text x="480" y="94" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Z</tspan><tspan dy="2.5" font-size="8.5">1</tspan></text>
+    <line x1="496" y1="90" x2="512" y2="90" class="edge" marker-end="url(#tp-arr)"/>
+
+    <!-- Branch 2 (bottom, y=164) -->
+    <line x1="96" y1="164" x2="112" y2="164" class="edge" marker-end="url(#tp-arr)"/>
+    <rect x="114" y="139" width="26" height="50" rx="3.5" class="b-in"/>
+    <text x="127" y="168" text-anchor="middle" class="f-math t-lbl" font-style="italic">X</text>
+    <line x1="140" y1="164" x2="156" y2="164" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <rect x="158" y="141" width="66" height="46" rx="4" class="b-mm"/>
+      <text x="191" y="168" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">X A</tspan><tspan dy="2.5" font-size="8.5">2</tspan></text>
+    </g>
+    <line x1="224" y1="164" x2="240" y2="164" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <rect x="242" y="136" width="28" height="56" rx="6" class="b-act"/>
+      <text x="256" y="164" text-anchor="middle" dominant-baseline="central" transform="rotate(90 256 164)" class="f-sans t-sm">GeLU</text>
+    </g>
+    <line x1="270" y1="164" x2="286" y2="164" class="edge" marker-end="url(#tp-arr)"/>
+
+    <rect x="288" y="140" width="32" height="48" rx="3.5" class="b-out"/>
+    <text x="304" y="168" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Y</tspan><tspan dy="2.5" font-size="8.5">2</tspan></text>
+
+    <!-- Cross-boundary edge 2 -->
+    <line x1="320" y1="164" x2="378" y2="164" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <rect x="380" y="141" width="66" height="46" rx="4" class="b-mm"/>
+      <text x="413" y="168" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Y</tspan><tspan dy="2.5" font-size="8.5">2</tspan><tspan dy="-2.5" font-style="italic"> B</tspan><tspan dy="2.5" font-size="8.5">2</tspan></text>
+    </g>
+    <line x1="446" y1="164" x2="462" y2="164" class="edge" marker-end="url(#tp-arr)"/>
+
+    <rect x="464" y="140" width="32" height="48" rx="3.5" class="b-out"/>
+    <text x="480" y="168" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Z</tspan><tspan dy="2.5" font-size="8.5">2</tspan></text>
+    <line x1="496" y1="164" x2="512" y2="164" class="edge" marker-end="url(#tp-arr)"/>
+
+    <!-- Conjugate operator g -->
+    <g>
+      <rect x="514" y="54" width="26" height="146" rx="4.5" class="b-comm"/>
+      <text x="527" y="131" text-anchor="middle" class="f-math t-comm">g</text>
+    </g>
+    <line x1="540" y1="127" x2="560" y2="127" class="edge" marker-end="url(#tp-arr)"/>
+
+    <!-- Dropout -->
+    <rect x="562" y="60" width="28" height="134" rx="6" class="b-act"/>
+    <text x="576" y="127" text-anchor="middle" dominant-baseline="central" transform="rotate(90 576 127)" class="f-sans t-sm">Dropout</text>
+    <line x1="590" y1="127" x2="610" y2="127" class="edge" marker-end="url(#tp-arr)"/>
+
+    <!-- Output Z -->
+    <rect x="612" y="88" width="30" height="78" rx="3.5" class="b-out"/>
+    <text x="627" y="131" text-anchor="middle" class="f-math t-lbl" font-style="italic">Z</text>
+
+    <!-- Bottom partition formulas -->
+    <text x="176" y="228" text-anchor="middle" class="f-math eq">
+      <tspan font-style="italic">A</tspan> = [<tspan font-style="italic">A</tspan><tspan dy="2.5" font-size="9">1</tspan><tspan dy="-2.5">, </tspan><tspan font-style="italic">A</tspan><tspan dy="2.5" font-size="9">2</tspan><tspan dy="-2.5">]</tspan>
+    </text>
+
+    <!-- B = [B1; B2] -->
+    <text x="498" y="226" text-anchor="end" class="f-math eq"><tspan font-style="italic">B</tspan> =</text>
+    <path d="M 509 205 L 505 205 L 505 239 L 509 239" class="brk"/>
+    <text x="519" y="218" text-anchor="middle" class="f-math eq-s"><tspan font-style="italic">B</tspan><tspan dy="2" font-size="8">1</tspan></text>
+    <text x="519" y="235" text-anchor="middle" class="f-math eq-s"><tspan font-style="italic">B</tspan><tspan dy="2" font-size="8">2</tspan></text>
+    <path d="M 529 205 L 533 205 L 533 239 L 529 239" class="brk"/>
+
+    <text x="338" y="268" text-anchor="middle" class="f-sans cap">(a) MLP</text>
+  </g>
+
+  <!-- ==================== (b) Self-Attention (centered: x = 44..716) ==================== -->
+  <g transform="translate(34, 290)">
+    <!-- Left enclosure: x=10..392 (w=382, cx=201) -->
+    <rect x="10" y="4" width="382" height="290" rx="26" class="enc"/>
+    <text x="201" y="26" text-anchor="middle" class="f-math eq">
+      <tspan font-style="italic">Y</tspan> = Self-Attention(<tspan font-style="italic">X</tspan>)
+    </text>
+
+    <!-- Right enclosure: x=408..682 (w=274, cx=545) -->
+    <rect x="408" y="36" width="274" height="228" rx="26" class="enc"/>
+    <text x="545" y="58" text-anchor="middle" class="f-math eq">
+      <tspan font-style="italic">Z</tspan> = Dropout(<tspan font-style="italic">Y B</tspan>)
+    </text>
+
+    <!-- Input X -->
+    <rect x="24" y="114" width="22" height="64" rx="3.5" class="b-in"/>
+    <text x="35" y="150" text-anchor="middle" class="f-math t-lbl" font-style="italic">X</text>
+    <line x1="46" y1="146" x2="58" y2="146" class="edge" marker-end="url(#tp-arr)"/>
+
+    <!-- Conjugate operator f -->
+    <g>
+      <rect x="60" y="46" width="22" height="198" rx="4.5" class="b-comm"/>
+      <text x="71" y="150" text-anchor="middle" class="f-math t-comm">f</text>
+    </g>
+
+    <!-- ===== Top head group (GPU 0): V1(y=56), Q1(y=86), K1(y=116) ===== -->
+    <line x1="82" y1="86" x2="94" y2="86" class="edge" marker-end="url(#tp-arr)"/>
+    <rect x="96" y="46" width="20" height="80" rx="3.5" class="b-in"/>
+    <text x="106" y="90" text-anchor="middle" class="f-math t-sm" font-style="italic">X</text>
+
+    <line x1="116" y1="56" x2="132" y2="56" class="edge" marker-end="url(#tp-arr)"/>
+    <line x1="116" y1="86" x2="132" y2="86" class="edge" marker-end="url(#tp-arr)"/>
+    <line x1="116" y1="116" x2="132" y2="116" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <rect x="134" y="46" width="46" height="20" rx="3.5" class="b-mm"/>
+      <text x="157" y="60" text-anchor="middle" class="f-math t-sm"><tspan font-style="italic">V</tspan><tspan dy="2" font-size="8">1</tspan></text>
+      <rect x="134" y="76" width="46" height="20" rx="3.5" class="b-mm"/>
+      <text x="157" y="90" text-anchor="middle" class="f-math t-sm"><tspan font-style="italic">Q</tspan><tspan dy="2" font-size="8">1</tspan></text>
+      <rect x="134" y="106" width="46" height="20" rx="3.5" class="b-mm"/>
+      <text x="157" y="120" text-anchor="middle" class="f-math t-sm"><tspan font-style="italic">K</tspan><tspan dy="2" font-size="8">1</tspan></text>
+    </g>
+
+    <path d="M 180 86 L 194 86 L 200 94" class="edge" marker-end="url(#tp-arr)"/>
+    <path d="M 180 116 L 194 116 L 200 108" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <circle cx="206" cy="101" r="8.5" class="b-mul"/>
+      <path d="M 201.8 96.8 L 210.2 105.2 M 210.2 96.8 L 201.8 105.2" stroke="var(--fg-secondary, #4b5563)" stroke-width="1.15" stroke-linecap="round"/>
+
+      <line x1="214.5" y1="101" x2="228" y2="101" class="edge" marker-end="url(#tp-arr)"/>
+      <rect x="230" y="73" width="24" height="56" rx="5.5" class="b-act"/>
+      <text x="242" y="101" text-anchor="middle" dominant-baseline="central" transform="rotate(90 242 101)" class="f-sans t-sm">Softmax</text>
+
+      <line x1="254" y1="101" x2="268" y2="101" class="edge" marker-end="url(#tp-arr)"/>
+      <rect x="270" y="73" width="24" height="56" rx="5.5" class="b-act"/>
+      <text x="282" y="101" text-anchor="middle" dominant-baseline="central" transform="rotate(90 282 101)" class="f-sans t-sm">Dropout</text>
+
+      <line x1="294" y1="101" x2="310" y2="101" class="edge" marker-end="url(#tp-arr)"/>
+      <path d="M 180 56 L 312 56 Q 320 56 320 64 L 320 91" class="edge" marker-end="url(#tp-arr)"/>
+
+      <circle cx="320" cy="101" r="8.5" class="b-mul"/>
+      <path d="M 315.8 96.8 L 324.2 105.2 M 324.2 96.8 L 315.8 105.2" stroke="var(--fg-secondary, #4b5563)" stroke-width="1.15" stroke-linecap="round"/>
+    </g>
+
+    <line x1="328.5" y1="101" x2="344" y2="101" class="edge" marker-end="url(#tp-arr)"/>
+    <rect x="346" y="77" width="28" height="48" rx="3.5" class="b-out"/>
+    <text x="360" y="105" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Y</tspan><tspan dy="2.5" font-size="8.5">1</tspan></text>
+
+    <!-- ===== Bottom head group (GPU 1): K2(y=170), Q2(y=200), V2(y=230) ===== -->
+    <line x1="82" y1="200" x2="94" y2="200" class="edge" marker-end="url(#tp-arr)"/>
+    <rect x="96" y="160" width="20" height="80" rx="3.5" class="b-in"/>
+    <text x="106" y="204" text-anchor="middle" class="f-math t-sm" font-style="italic">X</text>
+
+    <line x1="116" y1="170" x2="132" y2="170" class="edge" marker-end="url(#tp-arr)"/>
+    <line x1="116" y1="200" x2="132" y2="200" class="edge" marker-end="url(#tp-arr)"/>
+    <line x1="116" y1="230" x2="132" y2="230" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <rect x="134" y="160" width="46" height="20" rx="3.5" class="b-mm"/>
+      <text x="157" y="174" text-anchor="middle" class="f-math t-sm"><tspan font-style="italic">K</tspan><tspan dy="2" font-size="8">2</tspan></text>
+      <rect x="134" y="190" width="46" height="20" rx="3.5" class="b-mm"/>
+      <text x="157" y="204" text-anchor="middle" class="f-math t-sm"><tspan font-style="italic">Q</tspan><tspan dy="2" font-size="8">2</tspan></text>
+      <rect x="134" y="220" width="46" height="20" rx="3.5" class="b-mm"/>
+      <text x="157" y="234" text-anchor="middle" class="f-math t-sm"><tspan font-style="italic">V</tspan><tspan dy="2" font-size="8">2</tspan></text>
+    </g>
+
+    <path d="M 180 170 L 194 170 L 200 178" class="edge" marker-end="url(#tp-arr)"/>
+    <path d="M 180 200 L 194 200 L 200 192" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <circle cx="206" cy="185" r="8.5" class="b-mul"/>
+      <path d="M 201.8 180.8 L 210.2 189.2 M 210.2 180.8 L 201.8 189.2" stroke="var(--fg-secondary, #4b5563)" stroke-width="1.15" stroke-linecap="round"/>
+
+      <line x1="214.5" y1="185" x2="228" y2="185" class="edge" marker-end="url(#tp-arr)"/>
+      <rect x="230" y="157" width="24" height="56" rx="5.5" class="b-act"/>
+      <text x="242" y="185" text-anchor="middle" dominant-baseline="central" transform="rotate(90 242 185)" class="f-sans t-sm">Softmax</text>
+
+      <line x1="254" y1="185" x2="268" y2="185" class="edge" marker-end="url(#tp-arr)"/>
+      <rect x="270" y="157" width="24" height="56" rx="5.5" class="b-act"/>
+      <text x="282" y="185" text-anchor="middle" dominant-baseline="central" transform="rotate(90 282 185)" class="f-sans t-sm">Dropout</text>
+
+      <line x1="294" y1="185" x2="310" y2="185" class="edge" marker-end="url(#tp-arr)"/>
+      <path d="M 180 230 L 312 230 Q 320 230 320 222 L 320 195" class="edge" marker-end="url(#tp-arr)"/>
+
+      <circle cx="320" cy="185" r="8.5" class="b-mul"/>
+      <path d="M 315.8 180.8 L 324.2 189.2 M 324.2 180.8 L 315.8 189.2" stroke="var(--fg-secondary, #4b5563)" stroke-width="1.15" stroke-linecap="round"/>
+    </g>
+
+    <line x1="328.5" y1="185" x2="344" y2="185" class="edge" marker-end="url(#tp-arr)"/>
+    <rect x="346" y="161" width="28" height="48" rx="3.5" class="b-out"/>
+    <text x="360" y="189" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Y</tspan><tspan dy="2.5" font-size="8.5">2</tspan></text>
+
+    <!-- Bottom split-heads annotation -->
+    <text x="201" y="274" text-anchor="middle" class="f-math eq-s">
+      split heads → <tspan font-style="italic">Q</tspan>=[<tspan font-style="italic">Q</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">,</tspan><tspan font-style="italic">Q</tspan><tspan dy="2" font-size="8">2</tspan><tspan dy="-2">], </tspan><tspan font-style="italic">K</tspan>=[<tspan font-style="italic">K</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">,</tspan><tspan font-style="italic">K</tspan><tspan dy="2" font-size="8">2</tspan><tspan dy="-2">], </tspan><tspan font-style="italic">V</tspan>=[<tspan font-style="italic">V</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">,</tspan><tspan font-style="italic">V</tspan><tspan dy="2" font-size="8">2</tspan><tspan dy="-2">]</tspan>
+    </text>
+
+    <!-- ===== Right enclosure contents: Y1B1 / Y2B2 -> g -> Dropout -> Z ===== -->
+    <line x1="374" y1="101" x2="420" y2="101" class="edge" marker-end="url(#tp-arr)"/>
+    <line x1="374" y1="185" x2="420" y2="185" class="edge" marker-end="url(#tp-arr)"/>
+
+    <g>
+      <rect x="422" y="79" width="60" height="44" rx="4" class="b-mm"/>
+      <text x="452" y="105" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Y</tspan><tspan dy="2.5" font-size="8.5">1</tspan><tspan dy="-2.5" font-style="italic"> B</tspan><tspan dy="2.5" font-size="8.5">1</tspan></text>
+      <rect x="422" y="163" width="60" height="44" rx="4" class="b-mm"/>
+      <text x="452" y="189" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Y</tspan><tspan dy="2.5" font-size="8.5">2</tspan><tspan dy="-2.5" font-style="italic"> B</tspan><tspan dy="2.5" font-size="8.5">2</tspan></text>
+    </g>
+
+    <line x1="482" y1="101" x2="496" y2="101" class="edge" marker-end="url(#tp-arr)"/>
+    <line x1="482" y1="185" x2="496" y2="185" class="edge" marker-end="url(#tp-arr)"/>
+
+    <rect x="498" y="77" width="30" height="48" rx="3.5" class="b-out"/>
+    <text x="513" y="105" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Z</tspan><tspan dy="2.5" font-size="8.5">1</tspan></text>
+    <rect x="498" y="161" width="30" height="48" rx="3.5" class="b-out"/>
+    <text x="513" y="189" text-anchor="middle" class="f-math t-lbl"><tspan font-style="italic">Z</tspan><tspan dy="2.5" font-size="8.5">2</tspan></text>
+
+    <line x1="528" y1="101" x2="542" y2="101" class="edge" marker-end="url(#tp-arr)"/>
+    <line x1="528" y1="185" x2="542" y2="185" class="edge" marker-end="url(#tp-arr)"/>
+
+    <!-- Conjugate operator g -->
+    <g>
+      <rect x="544" y="70" width="24" height="146" rx="4.5" class="b-comm"/>
+      <text x="556" y="147" text-anchor="middle" class="f-math t-comm">g</text>
+    </g>
+    <line x1="568" y1="143" x2="586" y2="143" class="edge" marker-end="url(#tp-arr)"/>
+
+    <!-- Dropout -->
+    <rect x="588" y="78" width="26" height="130" rx="6" class="b-act"/>
+    <text x="601" y="143" text-anchor="middle" dominant-baseline="central" transform="rotate(90 601 143)" class="f-sans t-sm">Dropout</text>
+    <line x1="614" y1="143" x2="632" y2="143" class="edge" marker-end="url(#tp-arr)"/>
+
+    <!-- Output Z -->
+    <rect x="634" y="104" width="28" height="78" rx="3.5" class="b-out"/>
+    <text x="648" y="147" text-anchor="middle" class="f-math t-lbl" font-style="italic">Z</text>
+
+    <!-- B = [B1; B2] -->
+    <text x="529" y="244" text-anchor="end" class="f-math eq"><tspan font-style="italic">B</tspan> =</text>
+    <path d="M 540 223 L 536 223 L 536 257 L 540 257" class="brk"/>
+    <text x="550" y="236" text-anchor="middle" class="f-math eq-s"><tspan font-style="italic">B</tspan><tspan dy="2" font-size="8">1</tspan></text>
+    <text x="550" y="253" text-anchor="middle" class="f-math eq-s"><tspan font-style="italic">B</tspan><tspan dy="2" font-size="8">2</tspan></text>
+    <path d="M 560 223 L 564 223 L 564 257 L 560 257" class="brk"/>
+
+    <text x="346" y="314" text-anchor="middle" class="f-sans cap">(b) Self-Attention</text>
+  </g>
+</svg>
