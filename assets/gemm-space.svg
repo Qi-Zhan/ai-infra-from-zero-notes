@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="714" viewBox="0 0 760 714" font-family="Menlo,monospace" font-size="15" text-anchor="middle"><title>GEMM 分片与归约</title><style>.rank0{color:#2456a2}.rank1{color:#b45309}</style><rect width="100%" height="100%" fill="#fbfaf7"/><g transform="translate(0 0)"><g transform="translate(25 17) scale(.84)"><g class="rank1">
+    <polygon points="42,116 210,116 258,156 90,156" fill="#fbfaf7"/>
+      <polygon points="42,116 210,116 258,156 90,156" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+      <path d="M56,116L104,156M70,116L118,156M84,116L132,156M98,116L146,156M112,116L160,156M126,116L174,156M140,116L188,156M154,116L202,156M168,116L216,156M182,116L230,156M196,116L244,156M54,126L222,126M66,136L234,136M78,146L246,146" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="42,116 90,156 90,212 42,172" fill="#fbfaf7"/>
+      <polygon points="42,116 90,156 90,212 42,172" fill="currentColor" fill-opacity="0.44" stroke="currentColor"/>
+      <path d="M54,126L54,182M66,136L66,192M78,146L78,202M42,130L90,170M42,144L90,184M42,158L90,198" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="90,156 258,156 258,212 90,212" fill="#fbfaf7"/>
+      <polygon points="90,156 258,156 258,212 90,212" fill="currentColor" fill-opacity="0.27" stroke="currentColor"/>
+      <path d="M104,156L104,212M118,156L118,212M132,156L132,212M146,156L146,212M160,156L160,212M174,156L174,212M188,156L188,212M202,156L202,212M216,156L216,212M230,156L230,212M244,156L244,212M90,170L258,170M90,184L258,184M90,198L258,198" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+  </g><g class="rank0">
+    <polygon points="42,32 210,32 258,72 90,72" fill="#fbfaf7"/>
+      <polygon points="42,32 210,32 258,72 90,72" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+      <path d="M56,32L104,72M70,32L118,72M84,32L132,72M98,32L146,72M112,32L160,72M126,32L174,72M140,32L188,72M154,32L202,72M168,32L216,72M182,32L230,72M196,32L244,72M54,42L222,42M66,52L234,52M78,62L246,62" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="42,32 90,72 90,128 42,88" fill="#fbfaf7"/>
+      <polygon points="42,32 90,72 90,128 42,88" fill="currentColor" fill-opacity="0.44" stroke="currentColor"/>
+      <path d="M54,42L54,98M66,52L66,108M78,62L78,118M42,46L90,86M42,60L90,100M42,74L90,114" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="90,72 258,72 258,128 90,128" fill="#fbfaf7"/>
+      <polygon points="90,72 258,72 258,128 90,128" fill="currentColor" fill-opacity="0.27" stroke="currentColor"/>
+      <path d="M104,72L104,128M118,72L118,128M132,72L132,128M146,72L146,128M160,72L160,128M174,72L174,128M188,72L188,128M202,72L202,128M216,72L216,128M230,72L230,128M244,72L244,128M90,86L258,86M90,100L258,100M90,114L258,114" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+  </g><g color="#677184">
+       <path d="M26 21h249l-6 -4m6 4l-6 4" fill="none" stroke="currentColor" stroke-width="1"/>
+       <text x="151" y="14" fill="currentColor" font-weight="650">N</text>
+     </g><g color="#2456a2">
+       <path d="M15 33v136l-4 -6m4 6l4 -6" fill="none" stroke="currentColor" stroke-width="2"/>
+       <text x="7" y="105" fill="currentColor" font-weight="650">M</text>
+     </g><g color="#677184">
+       <path d="M229 32l59 49l-7 -1m7 1l-2 -7" fill="none" stroke="currentColor" stroke-width="1"/>
+       <text x="271" y="49" fill="currentColor" font-weight="650">K</text>
+     </g></g><g transform="translate(310 6) scale(.92)"><text x="104" y="17" fill="#232730" font-weight="600">X[m,k]</text>
+      <text x="104" y="38" fill="#677184" font-size="13">按行切</text><text x="228" y="17" fill="#232730" font-weight="600">W[k,n]</text>
+      <text x="228" y="38" fill="#677184" font-size="13">各一份</text><text x="352" y="17" fill="#232730" font-weight="600">Y[m,n]</text>
+      <text x="352" y="38" fill="#677184" font-size="13">按行切</text><g class="rank0">
+      <circle cx="8" cy="87" r="4" fill="currentColor"/>
+      <text x="35" y="92" fill="currentColor" font-size="14">GPU0</text>
+      <g transform="translate(88 55)">
+    <rect width="32" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M0,8h32M0,16h32M0,24h32M0,32h32M0,40h32M0,48h32M0,56h32" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="32" height="32"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v32M16,0v32M24,0v32M0,8h32M0,16h32M0,24h32" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(180 71)">
+    <rect width="96" height="32" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="96" height="32"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(304 55)">
+    <rect width="96" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M48,0v64M56,0v64M64,0v64M72,0v64M80,0v64M88,0v64M0,8h96M0,16h96M0,24h96M0,32h96M0,40h96M0,48h96M0,56h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="96" height="32"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g>
+      <text x="166" y="92" fill="#677184">·</text>
+      <text x="290" y="92" fill="#677184">→</text>
+    </g><g class="rank1">
+      <circle cx="8" cy="177" r="4" fill="currentColor"/>
+      <text x="35" y="182" fill="currentColor" font-size="14">GPU1</text>
+      <g transform="translate(88 145)">
+    <rect width="32" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M0,8h32M0,16h32M0,24h32M0,32h32M0,40h32M0,48h32M0,56h32" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="32" width="32" height="32"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v32M16,0v32M24,0v32M0,8h32M0,16h32M0,24h32" transform="translate(0 32)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(180 161)">
+    <rect width="96" height="32" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="96" height="32"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(304 145)">
+    <rect width="96" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M48,0v64M56,0v64M64,0v64M72,0v64M80,0v64M88,0v64M0,8h96M0,16h96M0,24h96M0,32h96M0,40h96M0,48h96M0,56h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="32" width="96" height="32"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" transform="translate(0 32)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g>
+      <text x="166" y="182" fill="#677184">·</text>
+      <text x="290" y="182" fill="#677184">→</text>
+    </g></g><text x="380" y="220" fill="#243040">切 M　·　反向合并 dW</text><path d="M20 237H740" stroke="#dedad3"/></g><g transform="translate(0 238)"><g transform="translate(25 17) scale(.84)"><g class="rank1">
+    <polygon points="142,46 226,46 274,86 190,86" fill="#fbfaf7"/>
+      <polygon points="142,46 226,46 274,86 190,86" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+      <path d="M156,46L204,86M170,46L218,86M184,46L232,86M198,46L246,86M212,46L260,86M154,56L238,56M166,66L250,66M178,76L262,76" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="142,46 190,86 190,198 142,158" fill="#fbfaf7"/>
+      <polygon points="142,46 190,86 190,198 142,158" fill="currentColor" fill-opacity="0.44" stroke="currentColor"/>
+      <path d="M154,56L154,168M166,66L166,178M178,76L178,188M142,60L190,100M142,74L190,114M142,88L190,128M142,102L190,142M142,116L190,156M142,130L190,170M142,144L190,184" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="190,86 274,86 274,198 190,198" fill="#fbfaf7"/>
+      <polygon points="190,86 274,86 274,198 190,198" fill="currentColor" fill-opacity="0.27" stroke="currentColor"/>
+      <path d="M204,86L204,198M218,86L218,198M232,86L232,198M246,86L246,198M260,86L260,198M190,100L274,100M190,114L274,114M190,128L274,128M190,142L274,142M190,156L274,156M190,170L274,170M190,184L274,184" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+  </g><g class="rank0">
+    <polygon points="26,46 110,46 158,86 74,86" fill="#fbfaf7"/>
+      <polygon points="26,46 110,46 158,86 74,86" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+      <path d="M40,46L88,86M54,46L102,86M68,46L116,86M82,46L130,86M96,46L144,86M38,56L122,56M50,66L134,66M62,76L146,76" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="26,46 74,86 74,198 26,158" fill="#fbfaf7"/>
+      <polygon points="26,46 74,86 74,198 26,158" fill="currentColor" fill-opacity="0.44" stroke="currentColor"/>
+      <path d="M38,56L38,168M50,66L50,178M62,76L62,188M26,60L74,100M26,74L74,114M26,88L74,128M26,102L74,142M26,116L74,156M26,130L74,170M26,144L74,184" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="74,86 158,86 158,198 74,198" fill="#fbfaf7"/>
+      <polygon points="74,86 158,86 158,198 74,198" fill="currentColor" fill-opacity="0.27" stroke="currentColor"/>
+      <path d="M88,86L88,198M102,86L102,198M116,86L116,198M130,86L130,198M144,86L144,198M74,100L158,100M74,114L158,114M74,128L158,128M74,142L158,142M74,156L158,156M74,170L158,170M74,184L158,184" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+  </g><g color="#2456a2">
+       <path d="M26 21h249l-6 -4m6 4l-6 4" fill="none" stroke="currentColor" stroke-width="2"/>
+       <text x="151" y="14" fill="currentColor" font-weight="650">N</text>
+     </g><g color="#677184">
+       <path d="M15 33v136l-4 -6m4 6l4 -6" fill="none" stroke="currentColor" stroke-width="1"/>
+       <text x="7" y="105" fill="currentColor" font-weight="650">M</text>
+     </g><g color="#677184">
+       <path d="M229 32l59 49l-7 -1m7 1l-2 -7" fill="none" stroke="currentColor" stroke-width="1"/>
+       <text x="271" y="49" fill="currentColor" font-weight="650">K</text>
+     </g></g><g transform="translate(310 6) scale(.92)"><text x="104" y="17" fill="#232730" font-weight="600">X[m,k]</text>
+      <text x="104" y="38" fill="#677184" font-size="13">各一份</text><text x="228" y="17" fill="#232730" font-weight="600">W[k,n]</text>
+      <text x="228" y="38" fill="#677184" font-size="13">按列切</text><text x="352" y="17" fill="#232730" font-weight="600">Y[m,n]</text>
+      <text x="352" y="38" fill="#677184" font-size="13">按列切</text><g class="rank0">
+      <circle cx="8" cy="87" r="4" fill="currentColor"/>
+      <text x="35" y="92" fill="currentColor" font-size="14">GPU0</text>
+      <g transform="translate(88 55)">
+    <rect width="32" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M0,8h32M0,16h32M0,24h32M0,32h32M0,40h32M0,48h32M0,56h32" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="32" height="64"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v64M16,0v64M24,0v64M0,8h32M0,16h32M0,24h32M0,32h32M0,40h32M0,48h32M0,56h32" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(180 71)">
+    <rect width="96" height="32" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="48" height="32"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M0,8h48M0,16h48M0,24h48" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(304 55)">
+    <rect width="96" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M48,0v64M56,0v64M64,0v64M72,0v64M80,0v64M88,0v64M0,8h96M0,16h96M0,24h96M0,32h96M0,40h96M0,48h96M0,56h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="48" height="64"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M0,8h48M0,16h48M0,24h48M0,32h48M0,40h48M0,48h48M0,56h48" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g>
+      <text x="166" y="92" fill="#677184">·</text>
+      <text x="290" y="92" fill="#677184">→</text>
+    </g><g class="rank1">
+      <circle cx="8" cy="177" r="4" fill="currentColor"/>
+      <text x="35" y="182" fill="currentColor" font-size="14">GPU1</text>
+      <g transform="translate(88 145)">
+    <rect width="32" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M0,8h32M0,16h32M0,24h32M0,32h32M0,40h32M0,48h32M0,56h32" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="32" height="64"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v64M16,0v64M24,0v64M0,8h32M0,16h32M0,24h32M0,32h32M0,40h32M0,48h32M0,56h32" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(180 161)">
+    <rect width="96" height="32" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="48" y="0" width="48" height="32"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M0,8h48M0,16h48M0,24h48" transform="translate(48 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(304 145)">
+    <rect width="96" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M48,0v64M56,0v64M64,0v64M72,0v64M80,0v64M88,0v64M0,8h96M0,16h96M0,24h96M0,32h96M0,40h96M0,48h96M0,56h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="48" y="0" width="48" height="64"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M0,8h48M0,16h48M0,24h48M0,32h48M0,40h48M0,48h48M0,56h48" transform="translate(48 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g>
+      <text x="166" y="182" fill="#677184">·</text>
+      <text x="290" y="182" fill="#677184">→</text>
+    </g></g><text x="380" y="220" fill="#243040">切 N　·　反向合并 dX</text><path d="M20 237H740" stroke="#dedad3"/></g><g transform="translate(0 476)"><g transform="translate(25 17) scale(.84)"><g class="rank0">
+    <polygon points="27,33.5 195,33.5 219,53.5 51,53.5" fill="#fbfaf7"/>
+      <polygon points="27,33.5 195,33.5 219,53.5 51,53.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+      <path d="M41,33.5L65,53.5M55,33.5L79,53.5M69,33.5L93,53.5M83,33.5L107,53.5M97,33.5L121,53.5M111,33.5L135,53.5M125,33.5L149,53.5M139,33.5L163,53.5M153,33.5L177,53.5M167,33.5L191,53.5M181,33.5L205,53.5M39,43.5L207,43.5" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="27,33.5 51,53.5 51,165.5 27,145.5" fill="#fbfaf7"/>
+      <polygon points="27,33.5 51,53.5 51,165.5 27,145.5" fill="currentColor" fill-opacity="0.44" stroke="currentColor"/>
+      <path d="M39,43.5L39,155.5M27,47.5L51,67.5M27,61.5L51,81.5M27,75.5L51,95.5M27,89.5L51,109.5M27,103.5L51,123.5M27,117.5L51,137.5M27,131.5L51,151.5" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="51,53.5 219,53.5 219,165.5 51,165.5" fill="#fbfaf7"/>
+      <polygon points="51,53.5 219,53.5 219,165.5 51,165.5" fill="currentColor" fill-opacity="0.27" stroke="currentColor"/>
+      <path d="M65,53.5L65,165.5M79,53.5L79,165.5M93,53.5L93,165.5M107,53.5L107,165.5M121,53.5L121,165.5M135,53.5L135,165.5M149,53.5L149,165.5M163,53.5L163,165.5M177,53.5L177,165.5M191,53.5L191,165.5M205,53.5L205,165.5M51,67.5L219,67.5M51,81.5L219,81.5M51,95.5L219,95.5M51,109.5L219,109.5M51,123.5L219,123.5M51,137.5L219,137.5M51,151.5L219,151.5" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+  </g><g class="rank1">
+    <polygon points="81,78.5 249,78.5 273,98.5 105,98.5" fill="#fbfaf7"/>
+      <polygon points="81,78.5 249,78.5 273,98.5 105,98.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+      <path d="M95,78.5L119,98.5M109,78.5L133,98.5M123,78.5L147,98.5M137,78.5L161,98.5M151,78.5L175,98.5M165,78.5L189,98.5M179,78.5L203,98.5M193,78.5L217,98.5M207,78.5L231,98.5M221,78.5L245,98.5M235,78.5L259,98.5M93,88.5L261,88.5" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="81,78.5 105,98.5 105,210.5 81,190.5" fill="#fbfaf7"/>
+      <polygon points="81,78.5 105,98.5 105,210.5 81,190.5" fill="currentColor" fill-opacity="0.44" stroke="currentColor"/>
+      <path d="M93,88.5L93,200.5M81,92.5L105,112.5M81,106.5L105,126.5M81,120.5L105,140.5M81,134.5L105,154.5M81,148.5L105,168.5M81,162.5L105,182.5M81,176.5L105,196.5" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+    <polygon points="105,98.5 273,98.5 273,210.5 105,210.5" fill="#fbfaf7"/>
+      <polygon points="105,98.5 273,98.5 273,210.5 105,210.5" fill="currentColor" fill-opacity="0.27" stroke="currentColor"/>
+      <path d="M119,98.5L119,210.5M133,98.5L133,210.5M147,98.5L147,210.5M161,98.5L161,210.5M175,98.5L175,210.5M189,98.5L189,210.5M203,98.5L203,210.5M217,98.5L217,210.5M231,98.5L231,210.5M245,98.5L245,210.5M259,98.5L259,210.5M105,112.5L273,112.5M105,126.5L273,126.5M105,140.5L273,140.5M105,154.5L273,154.5M105,168.5L273,168.5M105,182.5L273,182.5M105,196.5L273,196.5" fill="none" stroke="currentColor" stroke-width=".8" opacity=".54"/>
+  </g><g color="#677184">
+       <path d="M26 21h249l-6 -4m6 4l-6 4" fill="none" stroke="currentColor" stroke-width="1"/>
+       <text x="151" y="14" fill="currentColor" font-weight="650">N</text>
+     </g><g color="#677184">
+       <path d="M15 33v136l-4 -6m4 6l4 -6" fill="none" stroke="currentColor" stroke-width="1"/>
+       <text x="7" y="105" fill="currentColor" font-weight="650">M</text>
+     </g><g color="#2456a2">
+       <path d="M229 32l59 49l-7 -1m7 1l-2 -7" fill="none" stroke="currentColor" stroke-width="2"/>
+       <text x="271" y="49" fill="currentColor" font-weight="650">K</text>
+     </g></g><g transform="translate(310 6) scale(.92)"><text x="104" y="17" fill="#232730" font-weight="600">X[m,k]</text>
+      <text x="104" y="38" fill="#677184" font-size="13">按列切</text><text x="228" y="17" fill="#232730" font-weight="600">W[k,n]</text>
+      <text x="228" y="38" fill="#677184" font-size="13">按行切</text><text x="352" y="17" fill="#232730" font-weight="600">Y[m,n]</text>
+      <text x="352" y="38" fill="#677184" font-size="13">局部和</text><g class="rank0">
+      <circle cx="8" cy="87" r="4" fill="currentColor"/>
+      <text x="35" y="92" fill="currentColor" font-size="14">GPU0</text>
+      <g transform="translate(88 55)">
+    <rect width="32" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M0,8h32M0,16h32M0,24h32M0,32h32M0,40h32M0,48h32M0,56h32" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="16" height="64"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v64M0,8h16M0,16h16M0,24h16M0,32h16M0,40h16M0,48h16M0,56h16" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(180 71)">
+    <rect width="96" height="32" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="96" height="16"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v16M16,0v16M24,0v16M32,0v16M40,0v16M48,0v16M56,0v16M64,0v16M72,0v16M80,0v16M88,0v16M0,8h96" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(304 55)">
+    <rect width="96" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M48,0v64M56,0v64M64,0v64M72,0v64M80,0v64M88,0v64M0,8h96M0,16h96M0,24h96M0,32h96M0,40h96M0,48h96M0,56h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="96" height="64"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M48,0v64M56,0v64M64,0v64M72,0v64M80,0v64M88,0v64M0,8h96M0,16h96M0,24h96M0,32h96M0,40h96M0,48h96M0,56h96" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g>
+      <text x="166" y="92" fill="#677184">·</text>
+      <text x="290" y="92" fill="#677184">→</text>
+    </g><g class="rank1">
+      <circle cx="8" cy="177" r="4" fill="currentColor"/>
+      <text x="35" y="182" fill="currentColor" font-size="14">GPU1</text>
+      <g transform="translate(88 145)">
+    <rect width="32" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M0,8h32M0,16h32M0,24h32M0,32h32M0,40h32M0,48h32M0,56h32" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="16" y="0" width="16" height="64"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v64M0,8h16M0,16h16M0,24h16M0,32h16M0,40h16M0,48h16M0,56h16" transform="translate(16 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(180 161)">
+    <rect width="96" height="32" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v32M16,0v32M24,0v32M32,0v32M40,0v32M48,0v32M56,0v32M64,0v32M72,0v32M80,0v32M88,0v32M0,8h96M0,16h96M0,24h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="16" width="96" height="16"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v16M16,0v16M24,0v16M32,0v16M40,0v16M48,0v16M56,0v16M64,0v16M72,0v16M80,0v16M88,0v16M0,8h96" transform="translate(0 16)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g><g transform="translate(304 145)">
+    <rect width="96" height="64" fill="#f0efeb" stroke="#cbc9c4"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M48,0v64M56,0v64M64,0v64M72,0v64M80,0v64M88,0v64M0,8h96M0,16h96M0,24h96M0,32h96M0,40h96M0,48h96M0,56h96" fill="none" stroke="#cbc9c4" stroke-width=".65"/>
+    <rect x="0" y="0" width="96" height="64"
+          stroke="currentColor" fill="currentColor" fill-opacity=".28"/>
+    <path d="M8,0v64M16,0v64M24,0v64M32,0v64M40,0v64M48,0v64M56,0v64M64,0v64M72,0v64M80,0v64M88,0v64M0,8h96M0,16h96M0,24h96M0,32h96M0,40h96M0,48h96M0,56h96" transform="translate(0 0)"
+          fill="none" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+  </g>
+      <text x="166" y="182" fill="#677184">·</text>
+      <text x="290" y="182" fill="#677184">→</text>
+    </g></g><text x="380" y="220" fill="#243040">切 K　·　前向合并 Y</text><path d="M20 237H740" stroke="#dedad3"/></g></svg>

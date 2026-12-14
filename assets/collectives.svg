@@ -171,7 +171,7 @@
   </g>
 
   <!-- ==================== Group 2: All-to-All / Collective Workhorses ==================== -->
-  <text x="10" y="335" class="f-sans grp-lbl">全员集合通信（大模型训练高频原语）</text>
+  <text x="10" y="335" class="f-sans grp-lbl">全员集合通信</text>
 
   <!-- Card 5: ReduceScatter (x=6, y=344) -->
   <g transform="translate(6, 344)">
