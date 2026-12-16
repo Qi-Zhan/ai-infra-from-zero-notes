@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="nd-parallel" viewBox="0 0 760 380" role="img" aria-label="8 GPUs arranged as a PP x DP x TP = 2 x 2 x 2 device mesh: TP groups inside each data-parallel replica, DP groups across replicas of the same stage, and point-to-point send/recv between pipeline stages">
+  <defs>
+    <marker id="ndp-arr-pp" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1.4 1.4 L 6.4 4 L 1.4 6.6" fill="none" stroke="rgba(31, 122, 100, 0.95)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ndp-arr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1.4 1.4 L 6.4 4 L 1.4 6.6" fill="none" stroke="var(--fg-secondary, #4b5563)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .ndp-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      .ndp-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      .ndp-enc    { fill: var(--surface, #f4f2ec); fill-opacity: 0.72; stroke: var(--border-strong, #c5c0b4); stroke-width: 1.05; stroke-dasharray: 4.5 3; }
+      .ndp-tp     { fill: rgba(26, 75, 156, 0.09); stroke: rgba(26, 75, 156, 0.55); stroke-width: 1.1; }
+      .ndp-gpu    { fill: var(--surface-elevated, #ffffff); stroke: var(--border-strong, #c5c0b4); stroke-width: 1; }
+
+      .ndp-edge   { fill: none; stroke: var(--fg-secondary, #4b5563); stroke-width: 1.1; stroke-linecap: round; }
+      .ndp-pp     { fill: none; stroke: rgba(31, 122, 100, 0.95); stroke-width: 1.25; stroke-linecap: round; }
+      .ndp-dp     { fill: none; stroke: rgba(184, 116, 24, 0.95); stroke-width: 1.25; stroke-dasharray: 4 3; stroke-linecap: round; }
+
+      .ndp-cap    { font-size: 13px; font-weight: 650; fill: var(--fg, #16181d); }
+      .ndp-sub    { font-size: 10.5px; fill: var(--muted, #6e7480); }
+      .ndp-gpu-t  { font-size: 12px; font-weight: 620; fill: var(--fg, #16181d); }
+      .ndp-gpu-s  { font-size: 9.5px; fill: var(--muted, #6e7480); }
+      .ndp-data   { font-size: 11px; font-weight: 560; fill: var(--fg, #16181d); }
+      .ndp-t-tp   { font-size: 10px; font-weight: 640; fill: var(--insight-border, #1a4b9c); }
+      .ndp-t-pp   { font-size: 10px; font-weight: 600; fill: rgba(31, 122, 100, 1); }
+      .ndp-t-dp   { font-size: 10px; font-weight: 640; fill: rgba(176, 108, 20, 1); }
+      .ndp-leg-t  { font-size: 11px; font-weight: 640; fill: var(--fg, #16181d); }
+      .ndp-leg-s  { font-size: 10px; fill: var(--fg-secondary, #4b5563); }
+      .ndp-form   { font-size: 10.5px; fill: var(--fg-secondary, #4b5563); }
+    </style>
+  </defs>
+
+  <!-- ==================== Data shards (one stream per DP replica) ==================== -->
+  <text x="88" y="127" text-anchor="end" class="ndp-sans ndp-data">数据分片 0</text>
+  <line x1="92" y1="123" x2="114" y2="123" class="ndp-edge" marker-end="url(#ndp-arr)"/>
+
+  <text x="88" y="247" text-anchor="end" class="ndp-sans ndp-data">数据分片 1</text>
+  <line x1="92" y1="243" x2="114" y2="243" class="ndp-edge" marker-end="url(#ndp-arr)"/>
+
+  <!-- ==================== PP Stage 0 (x = 100..390) ==================== -->
+  <rect x="100" y="36" width="290" height="258" rx="22" class="ndp-enc"/>
+  <text x="245" y="68" text-anchor="middle" class="ndp-sans ndp-cap">PP Stage 0</text>
+
+  <!-- DP replica 0 : TP group {GPU 0, GPU 1} -->
+  <rect x="116" y="88" width="258" height="70" rx="12" class="ndp-tp"/>
+  <rect x="128" y="100" width="112" height="46" rx="6" class="ndp-gpu"/>
+  <text x="184" y="120" text-anchor="middle" class="ndp-sans ndp-gpu-t">GPU 0</text>
+  <text x="184" y="135" text-anchor="middle" class="ndp-mono ndp-gpu-s">dp 0 · tp 0</text>
+  <rect x="250" y="100" width="112" height="46" rx="6" class="ndp-gpu"/>
+  <text x="306" y="120" text-anchor="middle" class="ndp-sans ndp-gpu-t">GPU 1</text>
+  <text x="306" y="135" text-anchor="middle" class="ndp-mono ndp-gpu-s">dp 0 · tp 1</text>
+
+  <!-- DP replica 1 : TP group {GPU 2, GPU 3} -->
+  <rect x="116" y="208" width="258" height="70" rx="12" class="ndp-tp"/>
+  <rect x="128" y="220" width="112" height="46" rx="6" class="ndp-gpu"/>
+  <text x="184" y="240" text-anchor="middle" class="ndp-sans ndp-gpu-t">GPU 2</text>
+  <text x="184" y="255" text-anchor="middle" class="ndp-mono ndp-gpu-s">dp 1 · tp 0</text>
+  <rect x="250" y="220" width="112" height="46" rx="6" class="ndp-gpu"/>
+  <text x="306" y="240" text-anchor="middle" class="ndp-sans ndp-gpu-t">GPU 3</text>
+  <text x="306" y="255" text-anchor="middle" class="ndp-mono ndp-gpu-s">dp 1 · tp 1</text>
+
+  <!-- DP groups: same stage, same tp rank -->
+  <line x1="184" y1="146" x2="184" y2="220" class="ndp-dp"/>
+  <line x1="306" y1="146" x2="306" y2="220" class="ndp-dp"/>
+  <text x="192" y="187" class="ndp-sans ndp-t-dp">DP</text>
+  <text x="314" y="187" class="ndp-sans ndp-t-dp">DP</text>
+
+  <!-- ==================== PP send / recv between stages ==================== -->
+  <line x1="376" y1="117" x2="458" y2="117" class="ndp-pp" marker-end="url(#ndp-arr-pp)"/>
+  <line x1="460" y1="129" x2="378" y2="129" class="ndp-pp" marker-end="url(#ndp-arr-pp)"/>
+  <text x="418" y="110" text-anchor="middle" class="ndp-sans ndp-t-pp">激活</text>
+  <text x="418" y="143" text-anchor="middle" class="ndp-sans ndp-t-pp">梯度</text>
+
+  <line x1="376" y1="237" x2="458" y2="237" class="ndp-pp" marker-end="url(#ndp-arr-pp)"/>
+  <line x1="460" y1="249" x2="378" y2="249" class="ndp-pp" marker-end="url(#ndp-arr-pp)"/>
+  <text x="418" y="230" text-anchor="middle" class="ndp-sans ndp-t-pp">激活</text>
+  <text x="418" y="263" text-anchor="middle" class="ndp-sans ndp-t-pp">梯度</text>
+
+  <!-- ==================== PP Stage 1 (x = 446..736) ==================== -->
+  <rect x="446" y="36" width="290" height="258" rx="22" class="ndp-enc"/>
+  <text x="591" y="68" text-anchor="middle" class="ndp-sans ndp-cap">PP Stage 1</text>
+
+  <!-- DP replica 0 : TP group {GPU 4, GPU 5} -->
+  <rect x="462" y="88" width="258" height="70" rx="12" class="ndp-tp"/>
+  <rect x="474" y="100" width="112" height="46" rx="6" class="ndp-gpu"/>
+  <text x="530" y="120" text-anchor="middle" class="ndp-sans ndp-gpu-t">GPU 4</text>
+  <text x="530" y="135" text-anchor="middle" class="ndp-mono ndp-gpu-s">dp 0 · tp 0</text>
+  <rect x="596" y="100" width="112" height="46" rx="6" class="ndp-gpu"/>
+  <text x="652" y="120" text-anchor="middle" class="ndp-sans ndp-gpu-t">GPU 5</text>
+  <text x="652" y="135" text-anchor="middle" class="ndp-mono ndp-gpu-s">dp 0 · tp 1</text>
+
+  <!-- DP replica 1 : TP group {GPU 6, GPU 7} -->
+  <rect x="462" y="208" width="258" height="70" rx="12" class="ndp-tp"/>
+  <rect x="474" y="220" width="112" height="46" rx="6" class="ndp-gpu"/>
+  <text x="530" y="240" text-anchor="middle" class="ndp-sans ndp-gpu-t">GPU 6</text>
+  <text x="530" y="255" text-anchor="middle" class="ndp-mono ndp-gpu-s">dp 1 · tp 0</text>
+  <rect x="596" y="220" width="112" height="46" rx="6" class="ndp-gpu"/>
+  <text x="652" y="240" text-anchor="middle" class="ndp-sans ndp-gpu-t">GPU 7</text>
+  <text x="652" y="255" text-anchor="middle" class="ndp-mono ndp-gpu-s">dp 1 · tp 1</text>
+
+  <line x1="530" y1="146" x2="530" y2="220" class="ndp-dp"/>
+  <line x1="652" y1="146" x2="652" y2="220" class="ndp-dp"/>
+  <text x="538" y="187" class="ndp-sans ndp-t-dp">DP</text>
+  <text x="660" y="187" class="ndp-sans ndp-t-dp">DP</text>
+
+  <!-- ==================== Legend ==================== -->
+  <rect x="70" y="326" width="24" height="13" rx="4" class="ndp-tp"/>
+  <text x="104" y="337" class="ndp-sans ndp-leg-t">TP 组 · 每层通信</text>
+
+  <line x1="300" y1="332" x2="324" y2="332" class="ndp-pp" marker-end="url(#ndp-arr-pp)"/>
+  <text x="334" y="337" class="ndp-sans ndp-leg-t">PP · 相邻 Stage 收发</text>
+
+  <line x1="530" y1="332" x2="554" y2="332" class="ndp-dp"/>
+  <text x="564" y="337" class="ndp-sans ndp-leg-t">DP 组 · 每步同步梯度</text>
+
+  <text x="380" y="368" text-anchor="middle" class="ndp-mono ndp-form">rank = pp × 4 + dp × 2 + tp</text>
+</svg>
