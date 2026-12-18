@@ -16,8 +16,8 @@ export default {
         "03. 从零开始的 AI Infra：融合算子与 FlashAttention.md",
         "04. 从零开始的 AI Infra：分布式与并行训练.md",
         "05. 从零开始的 AI Infra：高性能推理引擎.md",
-        "06. 从零开始的 AI Infra：强化学习后训练系统.md",
-        "07. 从零开始的 AI Infra：Agent 系统.md",
+        "06. 从零开始的 AI Infra：后训练与强化学习.md",
+        "07. 从零开始的 AI Infra：Agent.md",
       ],
     },
     {
