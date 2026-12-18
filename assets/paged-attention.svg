@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="paged-attention" viewBox="0 0 760 310" role="img" aria-label="vLLM-style PagedAttention and Prefix Caching diagram with block_size=4 token slots per block: Request A maps logical blocks 0,1,2 to physical blocks 3,1,2 and Request B maps logical blocks 0,1 to physical blocks 3,5, sharing physical block 3 (ref=2) for their common prefix">
+  <defs>
+    <marker id="pa-arr-c" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1.2 1.4 L 6.6 4 L 1.2 6.6" fill="none" stroke="rgba(15, 118, 110, 0.92)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="pa-arr-a" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1.2 1.4 L 6.6 4 L 1.2 6.6" fill="none" stroke="rgba(26, 75, 156, 0.85)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="pa-arr-b" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1.2 1.4 L 6.6 4 L 1.2 6.6" fill="none" stroke="rgba(180, 83, 9, 0.85)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="pa-arr-m" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 1.2 1.4 L 6.6 4 L 1.2 6.6" fill="none" stroke="var(--muted, #8a909b)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+      .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+      /* Crisp systems-diagram geometry */
+      .frame    { fill: var(--surface, #f4f2ec); fill-opacity: 0.52; stroke: var(--border-strong, #c5c0b4); stroke-width: 1; }
+      .tbl-bg   { fill: var(--surface-elevated, #ffffff); stroke: var(--border-strong, #bcb6a8); stroke-width: 1; }
+      .tbl-hdr  { fill: var(--surface, #f0ede6); stroke: var(--border-strong, #bcb6a8); stroke-width: 1; }
+      .tbl-line { stroke: var(--border, #ddd8cc); stroke-width: 0.9; }
+
+      .slot-c   { fill: rgba(15, 118, 110, 0.12); stroke: rgba(15, 118, 110, 0.58); stroke-width: 0.95; }
+      .slot-a   { fill: rgba(26, 75, 156, 0.11);  stroke: rgba(26, 75, 156, 0.56);  stroke-width: 0.95; }
+      .slot-b   { fill: rgba(180, 83, 9, 0.11);   stroke: rgba(180, 83, 9, 0.56);   stroke-width: 0.95; }
+      .slot-e   { fill: var(--surface-elevated, #ffffff); stroke: var(--border-strong, #c9c3b6); stroke-width: 0.85; stroke-dasharray: 2.5 2; }
+      .slot-f   { fill: var(--surface-elevated, #ffffff); fill-opacity: 0.55; stroke: var(--border, #dad5c8); stroke-width: 0.85; }
+
+      .edge-c   { fill: none; stroke: rgba(15, 118, 110, 0.88); stroke-width: 1.25; }
+      .edge-a   { fill: none; stroke: rgba(26, 75, 156, 0.8);   stroke-width: 1.2; }
+      .edge-b   { fill: none; stroke: rgba(180, 83, 9, 0.82);   stroke-width: 1.2; }
+      .edge-m   { fill: none; stroke: var(--muted, #9aa0aa);    stroke-width: 0.95; stroke-dasharray: 2.5 2; }
+
+      .t-col    { font-size: 11px; font-weight: 650; fill: var(--fg, #16181d); letter-spacing: 0.01em; }
+      .t-req    { font-size: 11px; font-weight: 650; fill: var(--fg, #16181d); }
+      .t-idx    { font-size: 9.5px; font-weight: 560; fill: var(--muted, #6e7480); }
+      .t-th     { font-size: 9px; font-weight: 620; fill: var(--fg-secondary, #4b5563); }
+      .t-tok-c  { font-size: 10.5px; font-weight: 600; fill: rgba(13, 96, 89, 1); }
+      .t-tok-a  { font-size: 10.5px; font-weight: 580; fill: var(--insight-border, #1a4b9c); }
+      .t-tok-b  { font-size: 10.5px; font-weight: 580; fill: rgba(154, 72, 8, 1); }
+      .t-cell   { font-size: 10px; font-weight: 600; fill: var(--fg, #16181d); }
+      .t-ref-c  { font-size: 9.2px; font-weight: 650; fill: rgba(13, 96, 89, 1); }
+      .t-ref-a  { font-size: 9.2px; font-weight: 600; fill: var(--insight-border, #1a4b9c); }
+      .t-ref-b  { font-size: 9.2px; font-weight: 600; fill: rgba(154, 72, 8, 1); }
+      .t-free   { font-size: 9.2px; fill: var(--muted, #8d939e); }
+      .t-foot   { font-size: 9.8px; fill: var(--fg-secondary, #4b5563); }
+      .t-leg    { font-size: 10px; font-weight: 560; fill: var(--fg, #16181d); }
+    </style>
+  </defs>
+
+  <!-- Column headers -->
+  <text x="128" y="20" text-anchor="middle" class="f-sans t-col">Logical KV Blocks（block_size = 4）</text>
+  <text x="314" y="20" text-anchor="middle" class="f-sans t-col">Block Table（页表）</text>
+  <text x="604" y="20" text-anchor="middle" class="f-sans t-col">Physical KV Blocks（GPU 显存池）</text>
+
+  <!-- ==================== Request A (top left, y = 34..180) ==================== -->
+  <text x="18" y="45" class="f-sans t-req">Request A</text>
+  <text x="206" y="45" text-anchor="end" class="f-mono t-idx">10 tokens</text>
+
+  <!-- Logical Block A-0: [从][前][有][座] (y=56..82) -->
+  <text x="18" y="73" class="f-mono t-idx">L0</text>
+  <g transform="translate(42, 56)">
+    <rect x="0"   y="0" width="40" height="26" rx="2" class="slot-c"/><text x="20"  y="17" text-anchor="middle" class="f-sans t-tok-c">从</text>
+    <rect x="41"  y="0" width="40" height="26" rx="2" class="slot-c"/><text x="61"  y="17" text-anchor="middle" class="f-sans t-tok-c">前</text>
+    <rect x="82"  y="0" width="40" height="26" rx="2" class="slot-c"/><text x="102" y="17" text-anchor="middle" class="f-sans t-tok-c">有</text>
+    <rect x="123" y="0" width="40" height="26" rx="2" class="slot-c"/><text x="143" y="17" text-anchor="middle" class="f-sans t-tok-c">座</text>
+  </g>
+
+  <!-- Logical Block A-1: [山][上][有][座] (y=90..116) -->
+  <text x="18" y="107" class="f-mono t-idx">L1</text>
+  <g transform="translate(42, 90)">
+    <rect x="0"   y="0" width="40" height="26" rx="2" class="slot-a"/><text x="20"  y="17" text-anchor="middle" class="f-sans t-tok-a">山</text>
+    <rect x="41"  y="0" width="40" height="26" rx="2" class="slot-a"/><text x="61"  y="17" text-anchor="middle" class="f-sans t-tok-a">上</text>
+    <rect x="82"  y="0" width="40" height="26" rx="2" class="slot-a"/><text x="102" y="17" text-anchor="middle" class="f-sans t-tok-a">有</text>
+    <rect x="123" y="0" width="40" height="26" rx="2" class="slot-a"/><text x="143" y="17" text-anchor="middle" class="f-sans t-tok-a">座</text>
+  </g>
+
+  <!-- Logical Block A-2: [庙][里][ ][ ] (y=124..150) -->
+  <text x="18" y="141" class="f-mono t-idx">L2</text>
+  <g transform="translate(42, 124)">
+    <rect x="0"   y="0" width="40" height="26" rx="2" class="slot-a"/><text x="20"  y="17" text-anchor="middle" class="f-sans t-tok-a">庙</text>
+    <rect x="41"  y="0" width="40" height="26" rx="2" class="slot-a"/><text x="61"  y="17" text-anchor="middle" class="f-sans t-tok-a">里</text>
+    <rect x="82"  y="0" width="40" height="26" rx="2" class="slot-e"/>
+    <rect x="123" y="0" width="40" height="26" rx="2" class="slot-e"/>
+  </g>
+
+  <!-- Request A Block Table (x = 248..380, header y=34..54, 3 rows aligned with L0..L2) -->
+  <rect x="248" y="34" width="132" height="20" rx="2" class="tbl-hdr"/>
+  <text x="270" y="47" text-anchor="middle" class="f-sans t-th">逻辑块</text>
+  <text x="314" y="47" text-anchor="middle" class="f-sans t-th">物理块</text>
+  <text x="358" y="47" text-anchor="middle" class="f-sans t-th">已填</text>
+
+  <rect x="248" y="54" width="132" height="98" rx="2" class="tbl-bg"/>
+  <line x1="292" y1="34" x2="292" y2="152" class="tbl-line"/>
+  <line x1="336" y1="34" x2="336" y2="152" class="tbl-line"/>
+  <line x1="248" y1="86" x2="380" y2="86" class="tbl-line"/>
+  <line x1="248" y1="119" x2="380" y2="119" class="tbl-line"/>
+
+  <!-- Row 0: 0 | P3 | 4/4 -->
+  <text x="270" y="74" text-anchor="middle" class="f-mono t-cell">0</text>
+  <text x="314" y="74" text-anchor="middle" class="f-mono t-ref-c">P3</text>
+  <text x="358" y="74" text-anchor="middle" class="f-mono t-idx">4/4</text>
+  <!-- Row 1: 1 | P1 | 4/4 -->
+  <text x="270" y="106" text-anchor="middle" class="f-mono t-cell">1</text>
+  <text x="314" y="106" text-anchor="middle" class="f-mono t-ref-a">P1</text>
+  <text x="358" y="106" text-anchor="middle" class="f-mono t-idx">4/4</text>
+  <!-- Row 2: 2 | P2 | 2/4 -->
+  <text x="270" y="139" text-anchor="middle" class="f-mono t-cell">2</text>
+  <text x="314" y="139" text-anchor="middle" class="f-mono t-ref-a">P2</text>
+  <text x="358" y="139" text-anchor="middle" class="f-mono t-idx">2/4</text>
+
+  <!-- Subtle connectors L0..L2 -> Block Table A -->
+  <line x1="209" y1="69"  x2="244" y2="69"  class="edge-m" marker-end="url(#pa-arr-m)"/>
+  <line x1="209" y1="103" x2="244" y2="103" class="edge-m" marker-end="url(#pa-arr-m)"/>
+  <line x1="209" y1="137" x2="244" y2="137" class="edge-m" marker-end="url(#pa-arr-m)"/>
+
+  <!-- ==================== Request B (bottom left, aligned bottom = 298) ==================== -->
+  <text x="18" y="224" class="f-sans t-req">Request B</text>
+  <text x="206" y="224" text-anchor="end" class="f-mono t-idx">6 tokens</text>
+
+  <!-- Logical Block B-0: [从][前][有][座] (y=236..262, center=249) -->
+  <text x="18" y="253" class="f-mono t-idx">L0</text>
+  <g transform="translate(42, 236)">
+    <rect x="0"   y="0" width="40" height="26" rx="2" class="slot-c"/><text x="20"  y="17" text-anchor="middle" class="f-sans t-tok-c">从</text>
+    <rect x="41"  y="0" width="40" height="26" rx="2" class="slot-c"/><text x="61"  y="17" text-anchor="middle" class="f-sans t-tok-c">前</text>
+    <rect x="82"  y="0" width="40" height="26" rx="2" class="slot-c"/><text x="102" y="17" text-anchor="middle" class="f-sans t-tok-c">有</text>
+    <rect x="123" y="0" width="40" height="26" rx="2" class="slot-c"/><text x="143" y="17" text-anchor="middle" class="f-sans t-tok-c">座</text>
+  </g>
+
+  <!-- Logical Block B-1: [小][桥][ ][ ] (y=269..295, center=282) -->
+  <text x="18" y="286" class="f-mono t-idx">L1</text>
+  <g transform="translate(42, 269)">
+    <rect x="0"   y="0" width="40" height="26" rx="2" class="slot-b"/><text x="20"  y="17" text-anchor="middle" class="f-sans t-tok-b">小</text>
+    <rect x="41"  y="0" width="40" height="26" rx="2" class="slot-b"/><text x="61"  y="17" text-anchor="middle" class="f-sans t-tok-b">桥</text>
+    <rect x="82"  y="0" width="40" height="26" rx="2" class="slot-e"/>
+    <rect x="123" y="0" width="40" height="26" rx="2" class="slot-e"/>
+  </g>
+
+  <!-- Request B Block Table (x = 248..380, header y=213..233, body y=233..298) -->
+  <rect x="248" y="213" width="132" height="20" rx="2" class="tbl-hdr"/>
+  <text x="270" y="226" text-anchor="middle" class="f-sans t-th">逻辑块</text>
+  <text x="314" y="226" text-anchor="middle" class="f-sans t-th">物理块</text>
+  <text x="358" y="226" text-anchor="middle" class="f-sans t-th">已填</text>
+
+  <rect x="248" y="233" width="132" height="65" rx="2" class="tbl-bg"/>
+  <line x1="292" y1="213" x2="292" y2="298" class="tbl-line"/>
+  <line x1="336" y1="213" x2="336" y2="298" class="tbl-line"/>
+  <line x1="248" y1="265" x2="380" y2="265" class="tbl-line"/>
+
+  <!-- Row 0: 0 | P3 | 4/4 -->
+  <text x="270" y="253" text-anchor="middle" class="f-mono t-cell">0</text>
+  <text x="314" y="253" text-anchor="middle" class="f-mono t-ref-c">P3</text>
+  <text x="358" y="253" text-anchor="middle" class="f-mono t-idx">4/4</text>
+  <!-- Row 1: 1 | P5 | 2/4 -->
+  <text x="270" y="285" text-anchor="middle" class="f-mono t-cell">1</text>
+  <text x="314" y="285" text-anchor="middle" class="f-mono t-ref-b">P5</text>
+  <text x="358" y="285" text-anchor="middle" class="f-mono t-idx">2/4</text>
+
+  <line x1="209" y1="249" x2="244" y2="249" class="edge-m" marker-end="url(#pa-arr-m)"/>
+  <line x1="209" y1="282" x2="244" y2="282" class="edge-m" marker-end="url(#pa-arr-m)"/>
+
+  <!-- ==================== Physical KV Block Pool (x = 468..744, y = 34..298) ==================== -->
+  <rect x="468" y="34" width="276" height="264" rx="4" class="frame"/>
+
+  <!-- 7 physical blocks: y = 46 + i * 36, h = 26 -->
+  <!-- P0: free (y = 46) -->
+  <text x="480" y="63" class="f-mono t-idx">P0</text>
+  <g transform="translate(504, 46)">
+    <rect x="0"   y="0" width="42" height="26" rx="2" class="slot-f"/>
+    <rect x="43"  y="0" width="42" height="26" rx="2" class="slot-f"/>
+    <rect x="86"  y="0" width="42" height="26" rx="2" class="slot-f"/>
+    <rect x="129" y="0" width="42" height="26" rx="2" class="slot-f"/>
+  </g>
+  <text x="732" y="63" text-anchor="end" class="f-mono t-free">free</text>
+
+  <!-- P1: [山][上][有][座] ref=1 (y = 82) -->
+  <text x="480" y="99" class="f-mono t-ref-a">P1</text>
+  <g transform="translate(504, 82)">
+    <rect x="0"   y="0" width="42" height="26" rx="2" class="slot-a"/><text x="21"  y="17" text-anchor="middle" class="f-sans t-tok-a">山</text>
+    <rect x="43"  y="0" width="42" height="26" rx="2" class="slot-a"/><text x="64"  y="17" text-anchor="middle" class="f-sans t-tok-a">上</text>
+    <rect x="86"  y="0" width="42" height="26" rx="2" class="slot-a"/><text x="107" y="17" text-anchor="middle" class="f-sans t-tok-a">有</text>
+    <rect x="129" y="0" width="42" height="26" rx="2" class="slot-a"/><text x="150" y="17" text-anchor="middle" class="f-sans t-tok-a">座</text>
+  </g>
+  <text x="732" y="99" text-anchor="end" class="f-mono t-ref-a">ref=1</text>
+
+  <!-- P2: [庙][里][ ][ ] ref=1 (y = 118) -->
+  <text x="480" y="135" class="f-mono t-ref-a">P2</text>
+  <g transform="translate(504, 118)">
+    <rect x="0"   y="0" width="42" height="26" rx="2" class="slot-a"/><text x="21"  y="17" text-anchor="middle" class="f-sans t-tok-a">庙</text>
+    <rect x="43"  y="0" width="42" height="26" rx="2" class="slot-a"/><text x="64"  y="17" text-anchor="middle" class="f-sans t-tok-a">里</text>
+    <rect x="86"  y="0" width="42" height="26" rx="2" class="slot-e"/>
+    <rect x="129" y="0" width="42" height="26" rx="2" class="slot-e"/>
+  </g>
+  <text x="732" y="135" text-anchor="end" class="f-mono t-ref-a">ref=1</text>
+
+  <!-- P3: [从][前][有][座] ref=2 (shared prefix!) (y = 154) -->
+  <text x="480" y="171" class="f-mono t-ref-c">P3</text>
+  <g transform="translate(504, 154)">
+    <rect x="0"   y="0" width="42" height="26" rx="2" class="slot-c"/><text x="21"  y="17" text-anchor="middle" class="f-sans t-tok-c">从</text>
+    <rect x="43"  y="0" width="42" height="26" rx="2" class="slot-c"/><text x="64"  y="17" text-anchor="middle" class="f-sans t-tok-c">前</text>
+    <rect x="86"  y="0" width="42" height="26" rx="2" class="slot-c"/><text x="107" y="17" text-anchor="middle" class="f-sans t-tok-c">有</text>
+    <rect x="129" y="0" width="42" height="26" rx="2" class="slot-c"/><text x="150" y="17" text-anchor="middle" class="f-sans t-tok-c">座</text>
+  </g>
+  <text x="732" y="171" text-anchor="end" class="f-mono t-ref-c">ref=2</text>
+
+  <!-- P4: free (y = 190) -->
+  <text x="480" y="207" class="f-mono t-idx">P4</text>
+  <g transform="translate(504, 190)">
+    <rect x="0"   y="0" width="42" height="26" rx="2" class="slot-f"/>
+    <rect x="43"  y="0" width="42" height="26" rx="2" class="slot-f"/>
+    <rect x="86"  y="0" width="42" height="26" rx="2" class="slot-f"/>
+    <rect x="129" y="0" width="42" height="26" rx="2" class="slot-f"/>
+  </g>
+  <text x="732" y="207" text-anchor="end" class="f-mono t-free">free</text>
+
+  <!-- P5: [小][桥][ ][ ] ref=1 (y = 226) -->
+  <text x="480" y="243" class="f-mono t-ref-b">P5</text>
+  <g transform="translate(504, 226)">
+    <rect x="0"   y="0" width="42" height="26" rx="2" class="slot-b"/><text x="21"  y="17" text-anchor="middle" class="f-sans t-tok-b">小</text>
+    <rect x="43"  y="0" width="42" height="26" rx="2" class="slot-b"/><text x="64"  y="17" text-anchor="middle" class="f-sans t-tok-b">桥</text>
+    <rect x="86"  y="0" width="42" height="26" rx="2" class="slot-e"/>
+    <rect x="129" y="0" width="42" height="26" rx="2" class="slot-e"/>
+  </g>
+  <text x="732" y="243" text-anchor="end" class="f-mono t-ref-b">ref=1</text>
+
+  <!-- P6: free (y = 262) -->
+  <text x="480" y="279" class="f-mono t-idx">P6</text>
+  <g transform="translate(504, 262)">
+    <rect x="0"   y="0" width="42" height="26" rx="2" class="slot-f"/>
+    <rect x="43"  y="0" width="42" height="26" rx="2" class="slot-f"/>
+    <rect x="86"  y="0" width="42" height="26" rx="2" class="slot-f"/>
+    <rect x="129" y="0" width="42" height="26" rx="2" class="slot-f"/>
+  </g>
+  <text x="732" y="279" text-anchor="end" class="f-mono t-free">free</text>
+
+  <!-- ==================== Page Table -> Physical Block Arrows ==================== -->
+  <!-- Req A row 1 (y=103) -> P1 (y=95) -->
+  <path d="M 380 103 C 420 103, 434 95, 474 95" class="edge-a" marker-end="url(#pa-arr-a)"/>
+  <!-- Req A row 2 (y=136) -> P2 (y=131) -->
+  <path d="M 380 136 C 420 136, 434 131, 474 131" class="edge-a" marker-end="url(#pa-arr-a)"/>
+  <!-- Req A row 0 (y=70)  -> P3 (y=163) -->
+  <path d="M 380 70  C 430 70,  428 163, 474 163" class="edge-c" marker-end="url(#pa-arr-c)"/>
+  <!-- Req B row 0 (y=249) -> P3 (y=171) -->
+  <path d="M 380 249 C 428 249, 430 171, 474 171" class="edge-c" marker-end="url(#pa-arr-c)"/>
+  <!-- Req B row 1 (y=282) -> P5 (y=239) -->
+  <path d="M 380 282 C 422 282, 434 239, 474 239" class="edge-b" marker-end="url(#pa-arr-b)"/>
+</svg>

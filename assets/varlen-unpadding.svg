@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="varlen-unpadding" viewBox="0 0 760 232" role="img" aria-label="Comparison between padded [B, S_max] batching and Varlen unpadded 1D sequence [total_tokens, H]: request R1 (3 Prefill tokens) and request R2 (1 Decode token at pos 7) pack into 4 contiguous tokens with aligned positions [0,1,2,7], cu_seqlens_q [0,3,4], and last_token_indices [2,3]">
+  <style>
+    .f-sans { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif); }
+    .f-mono { font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace); }
+
+    .panel   { fill: var(--surface, #f4f2ec); fill-opacity: 0.62; stroke: var(--border, #e0dcd2); stroke-width: 1; }
+    .blk-p   { fill: rgba(15, 118, 110, 0.16); stroke: rgba(15, 118, 110, 0.75); stroke-width: 1.1; }
+    .blk-d   { fill: rgba(26, 75, 156, 0.15);  stroke: rgba(26, 75, 156, 0.75);  stroke-width: 1.1; }
+    .blk-pad { fill: rgba(156, 163, 175, 0.14); stroke: rgba(156, 163, 175, 0.7); stroke-width: 1; stroke-dasharray: 3.5 2.5; }
+    .hl-last { stroke: rgba(180, 83, 9, 0.85); stroke-width: 1.6; fill: none; }
+    .br-p    { stroke: rgba(15, 118, 110, 0.72); stroke-width: 1.2; fill: none; }
+    .br-d    { stroke: rgba(26, 75, 156, 0.72);  stroke-width: 1.2; fill: none; }
+    .arr     { stroke: var(--fg-secondary, #6b7280); stroke-width: 1.4; fill: none; }
+
+    .t-hdr   { font-size: 11.2px; font-weight: 650; fill: var(--fg, #16181d); }
+    .t-sub   { font-size: 9.8px; fill: var(--muted, #6e7480); }
+    .t-lbl   { font-size: 10px; font-weight: 600; fill: var(--fg-secondary, #4b5563); }
+    .t-p     { font-size: 10.5px; font-weight: 640; fill: rgba(13, 96, 89, 1); }
+    .t-d     { font-size: 10.5px; font-weight: 640; fill: var(--insight-border, #1a4b9c); }
+    .t-pad   { font-size: 10px; font-weight: 560; fill: var(--muted, #7a808c); }
+    .t-idx   { font-size: 9.4px; fill: var(--muted, #6e7480); }
+    .t-meta  { font-size: 9.8px; font-weight: 600; fill: var(--fg, #16181d); }
+    .t-warn  { font-size: 9.8px; font-weight: 600; fill: rgba(154, 72, 8, 0.95); }
+  </style>
+
+  <!-- ==================== Left Panel: Padded [B, S_max] ==================== -->
+  <rect x="14" y="14" width="246" height="204" rx="8" class="panel"/>
+  <text x="28" y="36" class="f-sans t-hdr">传统矩形 [B, S_max]</text>
+  <text x="28" y="51" class="f-sans t-sub">按最长序列补齐，空位白算</text>
+
+  <!-- R1 row -->
+  <text x="28" y="92" class="f-mono t-lbl">R1</text>
+  <rect x="52"  y="72" width="60" height="32" rx="4" class="blk-p"/><text x="82"  y="92" text-anchor="middle" class="f-mono t-p">t₀</text>
+  <rect x="118" y="72" width="60" height="32" rx="4" class="blk-p"/><text x="148" y="92" text-anchor="middle" class="f-mono t-p">t₁</text>
+  <rect x="184" y="72" width="60" height="32" rx="4" class="blk-p"/><text x="214" y="92" text-anchor="middle" class="f-mono t-p">t₂</text>
+
+  <!-- R2 row -->
+  <text x="28" y="136" class="f-mono t-lbl">R2</text>
+  <rect x="52"  y="116" width="60" height="32" rx="4" class="blk-d"/><text x="82"  y="136" text-anchor="middle" class="f-mono t-d">t₇</text>
+  <rect x="118" y="116" width="60" height="32" rx="4" class="blk-pad"/><text x="148" y="136" text-anchor="middle" class="f-mono t-pad">PAD</text>
+  <rect x="184" y="116" width="60" height="32" rx="4" class="blk-pad"/><text x="214" y="136" text-anchor="middle" class="f-mono t-pad">PAD</text>
+
+  <text x="137" y="180" text-anchor="middle" class="f-sans t-sub">R1（Prefill 3 token）+ R2（Decode 1 token）</text>
+  <text x="137" y="197" text-anchor="middle" class="f-sans t-warn">2/6 槽位是无效 PAD</text>
+
+  <!-- ==================== Center Arrow ==================== -->
+  <line x1="268" y1="114" x2="314" y2="114" class="arr"/>
+  <polygon points="320,114 311,109.5 311,118.5" fill="var(--fg-secondary, #6b7280)"/>
+  <text x="292" y="105" text-anchor="middle" class="f-sans t-lbl">去 PAD</text>
+  <text x="292" y="130" text-anchor="middle" class="f-sans t-sub">拍平 1D</text>
+
+  <!-- ==================== Right Panel: Varlen 1D ==================== -->
+  <rect x="328" y="14" width="418" height="204" rx="8" class="panel"/>
+  <text x="344" y="36" class="f-sans t-hdr">Varlen 紧凑序列 [total_tokens, H]</text>
+  <text x="732" y="36" text-anchor="end" class="f-sans t-sub">零 PAD，靠元数据划边界</text>
+
+  <!-- Token index labels above 4 cells: x = 446, 518, 590, 662 (w=66, gap=6 -> centers 479, 551, 623, 695) -->
+  <text x="479" y="60" text-anchor="middle" class="f-mono t-idx">idx 0</text>
+  <text x="551" y="60" text-anchor="middle" class="f-mono t-idx">idx 1</text>
+  <text x="623" y="60" text-anchor="middle" class="f-mono t-idx">idx 2</text>
+  <text x="695" y="60" text-anchor="middle" class="f-mono t-idx">idx 3</text>
+
+  <!-- Row label + 4 contiguous token cells -->
+  <text x="436" y="86" text-anchor="end" class="f-mono t-meta">input_ids</text>
+  <rect x="446" y="66" width="66" height="32" rx="4" class="blk-p"/><text x="479" y="86" text-anchor="middle" class="f-mono t-p">R1 · t₀</text>
+  <rect x="518" y="66" width="66" height="32" rx="4" class="blk-p"/><text x="551" y="86" text-anchor="middle" class="f-mono t-p">R1 · t₁</text>
+  <rect x="590" y="66" width="66" height="32" rx="4" class="blk-p"/><text x="623" y="86" text-anchor="middle" class="f-mono t-p">R1 · t₂</text>
+  <rect x="662" y="66" width="66" height="32" rx="4" class="blk-d"/><text x="695" y="86" text-anchor="middle" class="f-mono t-d">R2 · t₇</text>
+
+  <!-- Subtle highlight frame on last tokens (idx 2 and idx 3) -->
+  <rect x="588" y="64" width="70" height="36" rx="5.5" class="hl-last"/>
+  <rect x="660" y="64" width="70" height="36" rx="5.5" class="hl-last"/>
+
+  <!-- Aligned metadata row 1: positions -->
+  <text x="436" y="122" text-anchor="end" class="f-mono t-meta">positions</text>
+  <text x="479" y="122" text-anchor="middle" class="f-mono t-p">0</text>
+  <text x="551" y="122" text-anchor="middle" class="f-mono t-p">1</text>
+  <text x="623" y="122" text-anchor="middle" class="f-mono t-p">2</text>
+  <text x="695" y="122" text-anchor="middle" class="f-mono t-d">7</text>
+
+  <!-- Aligned metadata row 2: cu_seqlens_q with span brackets -->
+  <text x="436" y="156" text-anchor="end" class="f-mono t-meta">cu_seqlens_q</text>
+  <path d="M 448 140 L 448 146 L 654 146 L 654 140" class="br-p"/>
+  <text x="551" y="160" text-anchor="middle" class="f-mono t-p">R1: [0, 3)</text>
+  <path d="M 664 140 L 664 146 L 726 146 L 726 140" class="br-d"/>
+  <text x="695" y="160" text-anchor="middle" class="f-mono t-d">R2: [3, 4)</text>
+
+  <!-- Aligned metadata row 3: last_token_indices -->
+  <text x="436" y="192" text-anchor="end" class="f-mono t-meta">last_token_indices</text>
+  <text x="448" y="192" class="f-mono t-warn">[2, 3]</text>
+  <text x="502" y="192" class="f-sans t-sub">（仅橙框 2 位送入 lm_head）</text>
+</svg>
